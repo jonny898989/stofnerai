@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Besitzprüfung</title>
+<style>
+:root{--bg:#0a0c1a;--line:#23284a;--ink:#e8e6f2;--muted:#8b86a6;--vio:#9a68ff;--pet:#2fb3a0;--red:#ff3b52;--amb:#ffb454;--ok:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,sans-serif;padding:34px}
+.kopf{border-left:3px solid var(--pet);padding-left:16px;margin-bottom:26px}
+.kopf h1{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+.kopf p{margin:0;color:var(--muted);font:600 11px/1 var(--mono,ui-monospace);letter-spacing:.1em;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;margin-bottom:22px}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.u{width:78px;font:800 10px/1 ui-monospace;letter-spacing:.12em}
+td.g{width:170px;font-weight:700}
+td.b{color:#b9b4cc;font-size:13px}
+.WEG td.u{color:var(--red)} .WEG td.g{color:#ffb8c1}
+.DUENN td.u{color:var(--amb)} .DUENN td.g{color:#ffd9a5}
+.FEST td.u{color:var(--ok)}
+.fazit{border:1px solid var(--red);border-radius:4px;padding:16px 18px;background:#1b1020}
+.fazit b{display:block;font-size:15px;margin-bottom:6px;color:#ffb8c1}
+.fazit span{color:#c9c4da;font-size:13px}
+.fuss{margin-top:20px;color:var(--muted);font:600 10px/1.6 ui-monospace;letter-spacing:.06em}
+</style></head><body>
+<div class="kopf"><h1>Besitzprüfung stofnerai.com</h1>
+<p>06.12.2026 17:24 UTC · read-only · 28 Selbsttests · 15/15 Mutanten</p></div>
+<table>
+<tr class="WEG"><td class="u">WEG</td><td class="g">Inhaber</td><td class="b">Registrar Hostinger, Registrant anonymisiert</td></tr>
+<tr class="DUENN"><td class="u">GELB</td><td class="g">Ablauf</td><td class="b">läuft in 81 Tagen ab (25.02.2027)</td></tr>
+<tr class="FEST"><td class="u">OK</td><td class="g">Transferschutz</td><td class="b">aktiv, Umzug nur mit Auth-Code</td></tr>
+<tr class="DUENN"><td class="u">GELB</td><td class="g">DNS-Delegation</td><td class="b">Zone im Hosting-Konto, nicht beim Kunden</td></tr>
+<tr class="WEG"><td class="u">WEG</td><td class="g">Hosting</td><td class="b">Netlify im Baukonto — Kunde kann nicht sperren oder deployen</td></tr>
+<tr class="WEG"><td class="u">WEG</td><td class="g">Quelle</td><td class="b">kein Git-Repo — Code existiert nur als Deploy-Artefakt</td></tr>
+<tr class="WEG"><td class="u">WEG</td><td class="g">Mail</td><td class="b">kein MX, kein SPF, kein DMARC — Impressum ohne eigene Adresse</td></tr>
+<tr class="WEG"><td class="u">WEG</td><td class="g">Formular</td><td class="b">web3forms, Access-Key offen im HTML</td></tr>
+<tr class="WEG"><td class="u">WEG</td><td class="g">Rechtsseiten</td><td class="b">16 Platzhalter an 4 Stellen</td></tr>
+</table>
+<div class="fazit"><b>Nicht übergabefähig — 6 von 9 Gliedern in fremder Hand</b>
+<span>Der Kunde hätte eine Seite, die er weder sperren noch umziehen noch selbst deployen kann.</span></div>
+<div class="fuss">tools/besitz_check.py · Exit 3 · Kette: Registrar → Zone → Hosting → Quelle → Mail → Formular</div>
+</body></html>

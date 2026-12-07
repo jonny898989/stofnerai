@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sicherheitsprüfung für Webshops — vier Tage, fester Preis</title>
+<meta name="description" content="Angriffstest für Onlineshops und Kassen: vier Tage, fester Preis, Bericht mit Prioritäten. Ohne Framework, ohne Ausschreibung, ohne Agentur.">
+<meta name="robots" content="index, follow">
+<style>
+  :root{
+    --bg:#0d1014; --bg2:#14181e; --linie:#232a33;
+    --text:#e6e9ec; --grau:#9aa4b0; --rot:#e04a3f; --gruen:#2f9e6a;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px; line-height:1.65; letter-spacing:.01em;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--rot);padding-bottom:1px}
+  a:hover{color:var(--rot)}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 16px}
+  h1{font-size:clamp(30px,5.2vw,54px);font-weight:800}
+  h2{font-size:clamp(23px,3.4vw,32px);font-weight:700}
+  h3{font-size:19px;font-weight:700}
+  p{margin:0 0 16px;color:var(--text)}
+  .grau{color:var(--grau)}
+  header{border-bottom:1px solid var(--linie);padding:18px 0;position:sticky;top:0;background:rgba(13,16,20,.94);backdrop-filter:blur(6px);z-index:9}
+  .kopf{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .marke{font-family:var(--mono);font-size:14px;letter-spacing:.16em;text-transform:uppercase;border:0}
+  .marke b{color:var(--rot)}
+  .kopf nav{display:flex;gap:20px;font-size:14px}
+  .kopf nav a{border:0;color:var(--grau)}
+  .kopf nav a:hover{color:var(--text)}
+  section{padding:64px 0;border-bottom:1px solid var(--linie)}
+  .hero{padding:76px 0 60px}
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--rot);margin-bottom:18px}
+  .lead{font-size:clamp(18px,2.3vw,21px);color:var(--grau);max-width:44ch}
+  .knopf{display:inline-block;background:var(--rot);color:#fff;border:0;padding:15px 28px;font-weight:700;font-size:16px;border-radius:2px;margin:8px 10px 0 0}
+  .knopf:hover{background:#f05a4e;color:#fff}
+  .knopf.zweit{background:transparent;border:1px solid var(--linie);color:var(--text);font-weight:600}
+  .knopf.zweit:hover{border-color:var(--grau);background:var(--bg2);color:var(--text)}
+  .raster{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .karte{background:var(--bg2);border:1px solid var(--linie);padding:24px;border-radius:3px}
+  .karte h3{margin-bottom:8px}
+  .karte p{margin:0;font-size:15.5px;color:var(--grau)}
+  .preis{font-family:var(--mono);font-size:28px;color:var(--text);display:block;margin:6px 0 14px}
+  .preis small{font-size:13px;color:var(--grau);display:block;font-family:system-ui;margin-top:4px}
+  .karte.aktiv{border-color:var(--rot)}
+  .marker{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rot);display:block;margin-bottom:12px}
+  ul,ol{margin:0 0 16px;padding-left:22px;color:var(--grau)}
+  li{margin-bottom:8px}
+  li strong{color:var(--text)}
+  .tage{display:grid;gap:0;border:1px solid var(--linie)}
+  .tag{display:grid;grid-template-columns:78px 1fr;gap:18px;padding:18px 20px;border-bottom:1px solid var(--linie);background:var(--bg2)}
+  .tag:last-child{border-bottom:0}
+  .tag b{font-family:var(--mono);font-size:13px;color:var(--rot);letter-spacing:.1em;padding-top:3px}
+  .tag p{margin:0;font-size:15.5px}
+  pre{background:#0a0c0f;border:1px solid var(--linie);border-left:3px solid var(--rot);padding:18px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.55;color:#cfd6dd;border-radius:2px;margin:0 0 16px}
+  .befund{display:grid;gap:10px;grid-template-columns:132px 1fr;font-size:15px}
+  .befund dt{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--rot)}
+  .befund dd{margin:0 0 6px;color:var(--text)}
+  .zwei{display:grid;gap:36px;grid-template-columns:1fr 1fr}
+  .klein{font-size:14px;color:var(--grau)}
+  footer{padding:44px 0 64px;font-family:var(--mono);font-size:12.5px;color:var(--grau);letter-spacing:.04em}
+  footer p{margin:0 0 6px;color:var(--grau)}
+  details{border-bottom:1px solid var(--linie);padding:16px 0}
+  summary{cursor:pointer;font-weight:700;color:var(--text);list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+ ";color:var(--rot);font-family:var(--mono)}
+  details[open] summary::before{content:"− "}
+  details p{margin:10px 0 0;font-size:15.5px;color:var(--grau)}
+  .kontakt{background:var(--bg2);border:1px solid var(--linie);padding:32px;border-radius:3px}
+  .kontakt a{font-family:var(--mono);font-size:clamp(17px,2.6vw,23px);word-break:break-all}
+  .dringend{font-family:var(--mono);font-size:12.5px;color:var(--gruen);letter-spacing:.06em}
+  @media (max-width:720px){
+    .zwei{grid-template-columns:1fr}
+    .befund{grid-template-columns:1fr}
+    .kopf nav{display:none}
+    section{padding:48px 0}
+    .tag{grid-template-columns:1fr;gap:6px}
+  }
+  @media print{
+    body{background:#fff;color:#111;font-size:11.5pt}
+    header,section{border-color:#ccc} .knopf{display:none}
+    .karte,.tag,pre,.kontakt{background:#f6f6f6;border-color:#ccc}
+    a{color:#111}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap kopf">
+    <a href="#" class="marke">Angriffstest<b>.</b>shop</a>
+    <nav>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#preise">Preise</a>
+      <a href="#beleg">Beleg</a>
+      <a href="#fragen">Fragen</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap hero">
+  <p class="kicker">Angriffstest für Onlineshops und Kassen</p>
+  <h1>Vier Tage. Fester Preis. Ein Bericht, den Ihre Agentur umsetzen kann.</h1>
+  <p class="lead">Wir greifen Ihren Shop an wie ein Dieb: Kasse, Kundenkonto, Rabattcode, Verwaltung. Kein Fragebogen, keine Checkliste, keine 90 Seiten Papier.</p>
+  <a class="knopf" href="#kontakt">Termin anfragen</a>
+  <a class="knopf zweit" href="#preise">Preise ansehen</a>
+  <p class="klein" style="margin-top:26px">Diese Seite setzt keine Cookies, lädt keine fremden Schriften und spricht mit keinem Analysedienst.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Was in Ihrem Shop wirklich passiert, weiß niemand aus Ihrer Firma</h2>
+    <p class="lead">Nicht aus Bosheit. Weil niemand die Zeit hat, etwas zu bezahlen, das kein sichtbares Ergebnis hat.</p>
+    <div class="raster" style="margin-top:32px">
+      <div class="karte">
+        <h3>Die Kasse ist der teuerste Ort im Shop</h3>
+        <p>Dort fließen Kartennummern, dort laufen Drittanbieter-Skripte mit, dort hängt das Geld. Ein fehlendes Attribut an einem Formularfeld reicht, und fremder Code liest mit.</p>
+      </div>
+      <div class="karte">
+        <h3>Rabattcodes ohne Grenze</h3>
+        <p>Ein Gutschein, der sich mehrfach einlösen lässt, oder ein Prozentwert ohne Deckel: der Schaden entsteht still, jeden Tag, und niemand kann ihn nachträglich beziffern.</p>
+      </div>
+      <div class="karte">
+        <h3>Kundenkonten ohne Bremse</h3>
+        <p>Kein Versuchszähler am Login, keine Sperre nach 20 Fehlversuchen. Wer einmal eine Adressliste hat, kann sie in einer Nacht durchprobieren.</p>
+      </div>
+      <div class="karte">
+        <h3>Verwaltung im offenen Netz</h3>
+        <p>Der Adminbereich hängt ohne IP-Filter und ohne zweiten Faktor am Internet. Der Zugang ist dann nur so gut wie das Passwort eines angestellten Kontos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="wrap">
+    <h2>Wie vier Tage ablaufen</h2>
+    <p class="lead">Sie bekommen vorher einen Ablaufplan und während der Tage einen Zwischenstand. Wenn mittendrin etwas Brennendes auftaucht, erfahren Sie es am selben Tag, nicht erst im Bericht.</p>
+    <div class="tage" style="margin-top:28px">
+      <div class="tag"><b>Tag 1</b><p>Abstimmung des Umfangs, Zugänge, Aufnahme der Oberfläche. Kartendaten werden mit eigenen Testkarten geprüft, nie mit echten Kundenkarten.</p></div>
+      <div class="tag"><b>Tag 2</b><p>Kasse, Rechnungsfluss, Gutscheinlogik, Kundenkonto. Hier entsteht der überwiegende Teil der Befunde. Zwischenstand am Abend an Sie.</p></div>
+      <div class="tag"><b>Tag 3</b><p>Verwaltungsbereich, Nutzerrollen, Schnittstellen, Uploads, Mailversand. Prüfung, was ein angemeldeter Kunde und was ein Angestellter erreichen kann.</p></div>
+      <div class="tag"><b>Tag 4</b><p>Gegenprobe der Befunde, Aussortieren von Fehlalarmen, Bericht. Am Ende steht ein Gespräch von 60 Minuten, in dem die Reihenfolge der Behebung festgelegt wird.</p></div>
+    </div>
+    <div class="zwei" style="margin-top:44px">
+      <div>
+        <h3>Was Sie bekommen</h3>
+        <ul>
+          <li>Bericht mit <strong>Schweregrad, Nachweis und Aufwandsschätzung</strong> je Befund</li>
+          <li>Für jeden Befund die <strong>Fundstelle</strong> und was genau zu ändern ist</li>
+          <li>Kurzfassung von einer Seite für die Geschäftsführung</li>
+          <li>Nachgespräch, auf Wunsch mit Ihrer Agentur zusammen</li>
+          <li>Vier Wochen <strong>Nachfragerecht</strong> per Mail</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Was Sie nicht bekommen</h3>
+        <ul>
+          <li>Keine Rohausgabe eines Scanners</li>
+          <li>Keine Checkliste mit Dreizeilern</li>
+          <li>Keine Zertifikatskopie als Ersatz für Inhalt</li>
+          <li>Keine Empfehlung, den Shop neu zu bauen</li>
+          <li>Keine Verkaufsliste für Sicherheitssoftware</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preise">
+  <div class="wrap">
+    <h2>Preise</h2>
+    <p class="lead">Alle Preise netto, zuzüglich Umsatzsteuer. Abrechnung nach Tag, fester Tagessatz, keine Nachforderung.</p>
+    <div class="raster" style="margin-top:32px">
+      <div class="karte">
+        <span class="marker">Einstieg</span>
+        <h3>Kurzprüfung</h3>
+        <span class="preis">2.500 €<small>ein Tag, ein Schwerpunkt</small></span>
+        <ul>
+          <li>Ein Bereich, etwa Kasse oder Konto</li>
+          <li>Bericht, acht Seiten</li>
+          <li>Gespräch von 30 Minuten</li>
+        </ul>
+      </div>
+      <div class="karte aktiv">
+        <span class="marker">Regelfall</span>
+        <h3>Vollprüfung</h3>
+        <span class="preis">10.000 €<small>vier Tage, ganzer Shop</small></span>
+        <ul>
+          <li>Alle in dieser Seite genannten Bereiche</li>
+          <li>Zwischenstand am ersten Abend</li>
+          <li>Bericht, Behebungsprioritäten</li>
+          <li>Abschlussgespräch von 60 Minuten</li>
+        </ul>
+      </div>
+      <div class="karte">
+        <span class="marker">Dauerhaft</span>
+        <h3>Begleitung</h3>
+        <span class="preis">1.500 €<small>je Monat, Kündigung monatlich</small></span>
+        <ul>
+          <li>Ein Prüftag je Monat, wechselnder Schwerpunkt</li>
+          <li>Nachprüfung der Behebungen</li>
+          <li>Meldung bei Brennendem innerhalb von 24 Stunden</li>
+        </ul>
+      </div>
+    </div>
+    <p class="klein" style="margin-top:26px">Zahlung zur Hälfte bei Auftrag, zur Hälfte nach Bericht. Bei Firmen mit Sitz in der EU mit korrekter Umsatzsteuer-Identnummer ohne Mehrwertsteuer. Keine Mindestlaufzeit, keine Bindung über die vereinbarten Tage hinaus.</p>
+  </div>
+</section>
+
+<section id="beleg">
+  <div class="wrap">
+    <h2>So sehen Befunde aus</h2>
+    <p class="lead">Kein Absatz über „Sicherheitsbewusstsein". Ein Ausschnitt aus einem echten Bericht, anonymisiert.</p>
+    <dl class="befund" style="margin-top:28px">
+      <dt>Befund</dt><dd>Auth-Token im Browser-Speicher statt in einem Cookie mit HttpOnly</dd>
+      <dt>Fundstelle</dt><dd class="grau" style="font-family:var(--mono);font-size:13.5px">checkout.js, Zeile 412, localStorage.setItem("session", …)</dd>
+      <dt>Schwere</dt><dd>Mittel</dd>
+      <dt>Nachweis</dt><dd>Fremdes Skript, im Browser injiziert, liest denselben Speicher und meldet ihn nach außen. Sitzung wurde ohne Passwort übernommen.</dd>
+      <dt>Behebung</dt><dd>Token in ein HttpOnly-Cookie legen, SameSite setzen, Speicherpfad entfernen. Aufwand: zwei Stunden.</dd>
+    </dl>
+    <pre style="margin-top:24px">GET /checkout/summary  HTTP/1.1
+Host: shop.beispiel.de
+Authorization: Bearer &lt;aus dem Speicher gelesen&gt;
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"kunde":"M. Weber","kartenEndziffern":"4242","summe":"389,00"}</pre>
+    <p class="klein">Ein zweiter Befund lautete über eine Woche später noch genauso, weil der Speicherpfad zuerst leer gesetzt war. Solche Kleinigkeiten gehören in den Bericht, nicht ins Debattenstadium.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Was Sie vorher bereithalten sollten</h2>
+    <ul>
+      <li><strong>Testzugänge</strong> für Kunde, Angestellter, Admin, jeweils mit besonderen Rechten</li>
+      <li><strong>Testkarten</strong> des Zahlungsdienstleisters statt echter Kundendaten</li>
+      <li><strong>Eine erreichbare Ansprechperson</strong> für Rückfragen während der Tage</li>
+      <li><strong>Die Erlaubnis</strong>, an einer Kopie der Datenbank zu arbeiten, nicht nur am Livessystem</li>
+    </ul>
+    <p class="klein">Für den Start reicht ein Zugang. Der Rest lässt sich am ersten Vormittag einrichten, das kostet keine weitere Zeit.</p>
+  </div>
+</section>
+
+<section id="fragen">
+  <div class="wrap">
+    <h2>Häufige Fragen</h2>
+    <details><summary>Ist das ein Pentest nach Norm?</summary><p>Gemessen am Vorgehen ja, gemessen am Papier nein. Es gibt keinen Prüfsiegel, keinen Widerruf und keine Seite, die man aufhängen kann. Dafür einen Befundbericht, mit dem gearbeitet wird. Wer das Dokument für eine Versicherung braucht, sagt das vorher, dann gibt es es auch.</p></details>
+    <details><summary>Macht der Angriff den Shop langsam oder stürzt etwas ab?</summary><p>Vorher wird besprochen, wie empfindlich das System ist. Bei empfindlichen Shops wird an einer Kopie gearbeitet und das Lastverhalten gemessen, bevor es auf das Livessystem geht. Ein Wartungsfenster nachts kostet nichts und nimmt die Sorge.</p></details>
+    <details><summary>Wer haftet, wenn etwas schiefgeht?</summary><p>Eine Deckungssumme von einer Million Euro je Schadensfall liegt vor. Ein Muster der Bedingungen gibt es auf Anfrage vor Auftrag, nicht danach.</p></details>
+    <details><summary>Brauchen Sie meine Kundenkarten?</summary><p>Nein. Geprüft wird mit Testkarten. Liegt ein Kopie der Datenbank vor, wird untersucht, wie Kartendaten gespeichert sind — gelesen, nicht benutzt.</p></details>
+    <details><summary>Arbeiten Sie mit Agenturen zusammen?</summary><p>Ja, und das ist ausdrücklich erwünscht. Befunde werden so geschrieben, dass Umgebung und Sprache der Agentur passen. Auf Wunsch mit Zeitschätzung je Befund.</p></details>
+    <details><summary>Wie schnell ist ein Termin frei?</summary><p>Üblicherweise innerhalb von zwei bis drei Wochen. Bei Anlass, etwa vor einem Umzug oder nach einem Vorfall, geht es auch kurzfristig.</p></details>
+    <details><summary>Bekomme ich alle Details oder nur ein Drei-Zeilen-Ergebnis?</summary><p>Alle Details. Es gibt keine Behelfsfassung für den Kunden und eine bessere für die Technik. Schweregrade, Nachweise, Aufwand, in einer Ausfertigung.</p></details>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <h2>Anfrage</h2>
+    <p class="lead">Ein paar Zeilen genügen: Shop-Adresse, System, worum es geht. Antwort innerhalb von zwei Werktagen mit drei Terminvorschlägen.</p>
+    <div class="kontakt" style="margin-top:28px">
+      <p class="dringend">Verschlüsselt möglich, öffentlicher Schlüssel auf Anfrage</p>
+      <a href="mailto:kontakt@ihre-domain.de?subject=Sicherheitspr%C3%BCfung%20Anfrage&body=Shop-Adresse%3A%0ASystem%20(Shopware%2C%20WooCommerce%2C%20eigene%20L%C3%B6sung%20%E2%80%A6)%3A%0AAnlass%3A%0AZeitraum%3A">kontakt@ihre-domain.de</a>
+      <p class="klein" style="margin-top:18px">Auch direkt durchzustellen an die Geschäftsführung: die Kurzprüfung für 2.500 € ist absichtlich klein genug, um sie ohne Budgetdebatte zu beauftragen.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Sicherheitsprüfung für Webshops — Inhaber: [NAME] · [STRASSE] · [PLZ ORT]</p>
+    <p>Umsatzsteuer-Identnummer: [DE…] · Bank: [BANK] · Telefon: [NUMMER] · kontakt@ihre-domain.de</p>
+    <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+    <p style="margin-top:12px">Keine Cookies, keine fremden Schriften, keine Analysedienste, keine Einbettungen Dritter.</p>
+  </div>
+</footer>
+</body>
+</html>

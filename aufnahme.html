@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Kundenaufnahme</title>
+<style>
+:root{--bg:#0a0c1a;--line:#252a4a;--ink:#e8e6f2;--muted:#8b86a6;--vio:#9a68ff;--pet:#2fb3a0;--red:#ff3b52;--amb:#ffb454;--ok:#4ade80;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 ui-sans-serif,system-ui,sans-serif;padding:34px}
+h1{font-size:21px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--muted);font:700 10.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;margin:0 0 24px}
+.stuf{display:grid;grid-template-columns:34px 1fr 92px;gap:14px;align-items:start;border:1px solid var(--line);border-left-width:3px;padding:13px 15px;margin-bottom:8px;background:#0e1124}
+.s1{border-left-color:var(--ok)}.s2{border-left-color:var(--pet)}.s3{border-left-color:var(--amb)}.s4{border-left-color:var(--red)}
+.n{font:800 13px/1.4 var(--mono);color:var(--muted)}
+.stuf b{display:block;font-size:13.5px;margin-bottom:2px}
+.stuf span{font-size:11.5px;color:var(--muted);display:block;line-height:1.45}
+.tag{font:800 9.5px/1 var(--mono);letter-spacing:.12em;text-align:right;padding-top:2px}
+.s1 .tag{color:var(--ok)}.s2 .tag{color:var(--pet)}.s3 .tag{color:var(--amb)}.s4 .tag{color:var(--red)}
+.regel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.r{border:1px solid var(--line);padding:12px 14px;background:#0e1124;border-radius:2px}
+.r b{display:block;font:800 11px/1 var(--mono);letter-spacing:.1em;margin-bottom:7px}
+.r span{font-size:11.5px;color:var(--muted);line-height:1.45}
+.fuss{border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--muted)}
+.fuss b{color:var(--ink)}
+</style></head><body>
+<h1>Wem gehört die Seite? Vor dem Scan klären.</h1>
+<p class="sub">Kundenaufnahme · vier Nachweise · Regel: ohne FEST nur passiv</p>
+
+<div class="stuf s1"><div class="n">01</div><div><b>DNS-TXT <span style="color:var(--pet);font-family:var(--mono)">_eigentum.domain</span></b><span>Nur wer die Zone verwaltet, kann ihn setzen. Stärkster Nachweis.</span></div><div class="tag">ZUGRIFF</div></div>
+<div class="stuf s2"><div class="n">02</div><div><b>Datei <span style="color:var(--pet);font-family:var(--mono)">/.well-known/eigentum.txt</span></b><span>Wer deployen kann. Bei Mietern zeigt es den Hoster, nicht den Inhaber.</span></div><div class="tag">DEPLOY</div></div>
+<div class="stuf s3"><div class="n">03</div><div><b>Mail von Adresse am Domainnamen</b><span>Wer die Mailbox hat. Fällt aus, wenn die Firma Gmail nutzt.</span></div><div class="tag">MAILBOX</div></div>
+<div class="stuf s4"><div class="n">04</div><div><b>Impressum, VIES, Registrant</b><span>Nur Namen, kein Zugriff. Reicht nie allein, ist die Vorprüfung.</span></div><div class="tag">NAMEN</div></div>
+
+<div class="regel">
+<div class="r"><b style="color:var(--red)">WEG</b><span>Nicht scannen. Nachweise nachfordern.</span></div>
+<div class="r"><b style="color:var(--amb)">DUENN</b><span>Nur passiv: Seiten, Header, DNS.</span></div>
+<div class="r"><b style="color:var(--ok)">FEST</b><span>Voller Scan im Freigabeumfang.</span></div>
+</div>
+
+<p class="fuss"><b>Zwei Nachweise statt einem, und den Token zurückrufen:</b> die Nummer aus dem Impressum anrufen, Token vorlesen lassen. Ein Hoster setzt fremde DNS-Einträge, ein Agenturmitarbeiter kommt an den Webspace. <b>Ohne unterschriebene Freigabe gibt es nie FEST</b> — Technik belegt Verfügungsmacht, nicht Einverständnis.</p>
+</body></html>

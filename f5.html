@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E Tann + Amber (erdig) — Ihr Shop ist offen. Merken Sie es vor dem Kunden. | Sicherheits-Check</title>
+<meta name="description" content="Sicherheits-Check für Betriebe, die online verkaufen: Shop, Hotel, Praxis, Handwerk, Gastronomie. Belegter Befund statt Bauchgefühl, read-only, ohne Login.">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{
+  --bg:#0a0c0b;--bg2:#0d1110;--card:#121815;--card2:#161d1a;
+  --line:#25312c;--line2:#25312c;
+  --ink:#f4f2f9;--muted:#a6a1b6;--dim:#6f6a88;
+  --vio:#63b391;--vio-d:#3f7a5e;
+  --lime:#ffb454;--amber:#ffb454;--red:#ff3b52;--ok:#4ade80;
+  --mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.62 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.022em;margin:0}
+h1{font-size:clamp(2.1rem,4.4vw,3.75rem);font-weight:800}
+h2{font-size:clamp(1.6rem,3vw,2.5rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.wrap{width:min(1220px,calc(100% - 48px));margin:0 auto}
+section{padding:74px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+section[id]{scroll-margin-top:96px}
+.eyebrow{font:700 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.eyebrow:before{content:"";width:26px;height:1px;background:var(--lime)}
+.lead{color:#c8c3d6;font-size:1.03rem;max-width:62ch}
+.dim{color:var(--dim);font-size:12.5px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:3px;border:1px solid var(--line2);font:700 12.5px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:.15s}
+.btn.solid{background:var(--lime);border-color:var(--lime);color:#0a0c14}
+.btn.solid:hover{background:#d9ff6f;box-shadow:0 0 0 4px #ffb45422}
+.btn.line{color:var(--ink);border-color:var(--vio);background:#3f7a5e14}
+.btn.line:hover{background:#3f7a5e26}
+.btn.ghost{color:var(--muted);border-color:var(--line)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--line2)}
+
+/* Kopf */
+header{position:sticky;top:0;z-index:60;background:#07080eee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;padding:14px 0}
+.brand{font:800 17px/1 var(--sans);letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.brand b{color:var(--vio)}
+.brand i{width:7px;height:7px;background:var(--lime);border-radius:50%;display:inline-block;box-shadow:0 0 0 4px #ffb45422}
+.nav nav{display:flex;gap:22px;margin-left:auto;font:600 12px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.nav nav a{color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.nav nav a:hover{color:var(--ink);border-bottom-color:var(--vio)}
+.nav .btn{padding:11px 16px}
+
+/* Ticker */
+.ticker{position:sticky;top:57px;z-index:55;display:flex;align-items:stretch;background:#0a0c18;border-bottom:1px solid var(--line);overflow:hidden}
+.live{display:flex;align-items:center;gap:7px;padding:0 13px;background:var(--red);color:#fff;font:800 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;flex:0 0 auto}
+.live i{width:6px;height:6px;background:#fff;border-radius:50%;animation:blink 1.1s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.15}}
+.tv{overflow:hidden;flex:1;position:relative}
+.tt{display:flex;gap:0;white-space:nowrap;font:500 12.5px/1 var(--mono);padding:11px 0;color:#cfc9dd;animation:lauf 150s linear infinite;will-change:transform}
+.tv:hover .tt{animation-play-state:paused}
+.tt span{padding:0 20px;border-right:1px solid #22273c;display:inline-flex;gap:12px;align-items:center;flex:0 0 auto}
+.tt b{color:var(--amber);font-weight:700}
+.tt em{font-style:normal;color:#fff}
+.tt u{text-decoration:none;color:var(--dim)}
+@keyframes lauf{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Hero */
+.hero{padding:64px 0 0;background:radial-gradient(1100px 520px at 78% -12%,#2a1b5e66,transparent 70%),linear-gradient(180deg,#0b0d1a,#08090f)}
+.hero .kopf{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:start}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .lead{font-size:1.07rem;margin-top:20px;max-width:52ch}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 0}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:26px 0 0;font:600 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.facts li{display:flex;gap:7px}
+.facts li:before{content:"▪";color:var(--lime)}
+
+/* Bild + Panel */
+.visuell{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0a0c18}
+.visuell>img{width:100%;height:250px;object-fit:cover;opacity:.72;filter:saturate(.7) contrast(1.05)}
+.visuell:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a0c1899 0%,#0a0c18ee 62%,#0a0c18 100%);pointer-events:none;height:250px}
+.panel{position:relative;z-index:2;padding:16px 18px 14px;margin-top:-46px}
+.panel-top{display:flex;align-items:center;gap:9px;font:700 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.panel-top .z{margin-left:auto;color:var(--dim);letter-spacing:.06em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #ff3b5226;animation:blink 1.4s infinite}
+.panel-meta{display:flex;gap:10px;font:700 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px}
+.panel-meta .c{color:var(--amber)}
+.panel h3{font-size:1.06rem;line-height:1.28;margin-bottom:8px;min-height:3.9em}
+.panel .src{font:500 11px/1.4 var(--mono);color:var(--dim);margin:0 0 12px}
+.pbar{height:2px;background:#1b2038;margin:0 0 10px}
+.pbar i{display:block;height:100%;width:0;background:var(--lime)}
+.panel-foot{display:flex;align-items:center;gap:10px;font:600 10px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+.panel-foot .n{margin-left:auto;color:var(--muted)}
+.panel-foot button{background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:2px;font:700 10px/1 var(--mono);padding:5px 7px;cursor:pointer}
+.panel-foot button:hover{color:var(--ink);border-color:var(--vio)}
+.fuenf{border:1px solid var(--line);border-left:2px solid var(--vio);border-radius:3px;background:#0d1024;padding:16px 18px;margin-top:14px}
+.fuenf-kopf{font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--vio);margin:0 0 12px}
+.fuenf ol{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;gap:7px}
+.fuenf li{counter-increment:f;position:relative;padding-left:26px;font-size:12.6px;color:#cfcade}
+.fuenf li:before{content:counter(f,decimal-leading-zero);position:absolute;left:0;font:700 10px/1.5 var(--mono);color:var(--lime)}
+.fuenf-fuss{margin:12px 0 0;font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+
+/* Kennzahlen */
+.stats{padding:0;border-top:1px solid var(--line);background:#0a0c18}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats div{padding:26px 22px 24px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font:800 2.1rem/1 var(--sans);color:var(--amber);letter-spacing:-.03em;margin-bottom:8px}
+.stats span{font-size:11.6px;color:var(--muted);line-height:1.45;display:block}
+</style>
+<style>
+/* Pakete */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;align-items:stretch}
+.pk article{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:4px;background:var(--card);padding:24px 22px}
+.pk article.hot{border-color:var(--lime);background:linear-gradient(180deg,#1a2110,#101527);box-shadow:0 0 0 1px #c9f74e33}
+.pk .tag{font:700 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--vio);margin:0 0 12px}
+.pk article.hot .tag{color:var(--lime)}
+.pk h3{font-size:1.3rem;margin-bottom:6px}
+.pk .sub{font-size:12.6px;color:var(--muted);margin:0 0 16px;min-height:52px}
+.pk .zeit{font:700 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding:9px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 16px}
+.pk .inhalt{font:700 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+.pk ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.pk li{position:relative;padding-left:19px;font-size:12.7px;color:#d3cee0;line-height:1.45}
+.pk li:before{content:"✓";position:absolute;left:0;color:var(--lime);font-weight:700}
+.pk .umfang{margin:0 0 12px;font:600 10.5px/1.45 var(--mono);letter-spacing:.04em;color:var(--dim);text-transform:uppercase}
+.pk .fuss{margin:0 0 16px;font-size:11.6px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.pk .btn{margin-top:auto;justify-content:center;padding:12px 14px;text-transform:none;letter-spacing:0;font-size:12.5px}
+.zusatz{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px;border:1px dashed var(--line2);border-radius:3px;padding:18px 20px;font-size:12.4px;color:var(--muted)}
+.zusatz b{display:block;color:var(--ink);margin-bottom:4px;font-size:12.4px}
+.preis-note{margin-top:14px;font-size:12.4px;color:var(--muted);max-width:80ch}
+.preis-note b{color:var(--ink)}
+
+/* Für wen */
+.waende{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:32px}
+.wand{border:1px solid var(--line);border-radius:3px;background:#0d1024;overflow:hidden;display:flex;flex-direction:column}
+.wand img{width:100%;height:104px;object-fit:cover;opacity:.62;filter:saturate(.6);border-bottom:1px solid var(--line)}
+.wand i{font:700 10px/1 var(--mono);color:var(--lime);letter-spacing:.14em;padding:14px 14px 8px;display:block;font-style:normal}
+.wand b{display:block;font-size:.94rem;margin:0 14px 6px}
+.wand span{padding:0 14px 16px;font-size:11.6px;color:var(--muted);line-height:1.5}
+
+/* Fälle */
+.faelle{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.faelle article{border:1px solid var(--line);border-left:2px solid var(--red);border-radius:3px;background:#0d1024;padding:16px 16px 14px;display:flex;flex-direction:column}
+.fmeta{font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.fmeta b{color:var(--amber)}
+.faelle h3{font-size:.99rem;line-height:1.34;font-weight:600;margin:0 0 12px}
+.fq{font:500 10.5px/1 var(--mono);color:var(--dim);margin:0 0 9px}
+.faelle a{margin-top:auto;font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--vio);text-decoration:none;border-bottom:1px dotted #4a3570;align-self:flex-start;padding-bottom:3px}
+.faelle a:hover{color:var(--lime);border-bottom-color:var(--lime)}
+
+/* Notfall */
+.band{margin:32px 0;border-block:1px solid var(--line);height:220px;overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover;opacity:.45;filter:saturate(.55)}
+#notfall{padding-bottom:0}
+.minuten{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:8px}
+.minuten>div{padding:24px 22px 24px 0;border-bottom:1px solid var(--line)}
+.minuten>div:nth-child(2n){padding-left:22px;border-left:1px solid var(--line)}
+.minuten>div:nth-child(3n){padding-left:22px;border-left:1px solid var(--line)}
+.minuten b{display:block;font:800 11px/1 var(--mono);color:var(--lime);letter-spacing:.14em;margin-bottom:10px}
+.minuten h3{font-size:1.02rem;margin-bottom:7px}
+.minuten p{margin:0;font-size:12.6px;color:var(--muted)}
+.notfall-note{margin:22px 0 0;padding-bottom:74px;font-size:12.6px;color:var(--muted)}
+.notfall-note a{color:var(--lime)}
+
+/* Ablauf */
+.schritte{margin-top:26px;border-top:1px solid var(--line)}
+.schritt{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.schritt b{font:800 12px/1 var(--mono);color:var(--vio);letter-spacing:.1em;padding-top:5px}
+.schritt h3{font-size:1.08rem;margin-bottom:6px}
+.schritt p{margin:0;font-size:13px;color:var(--muted);max-width:70ch}
+
+/* Regeln */
+.regeln{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.regeln div{border:1px solid var(--line);border-radius:3px;background:#0d1024;padding:18px}
+.regeln b{display:block;font:800 10.5px/1 var(--mono);color:var(--amber);letter-spacing:.14em;margin-bottom:10px}
+.regeln p{margin:0;font-size:12.7px;color:#cfcade}
+
+/* Vergleich */
+.tabelle{margin-top:26px;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.trow{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;border-bottom:1px solid var(--line);font-size:12.8px}
+.trow:last-child{border-bottom:0}
+.trow span{padding:12px 14px;border-left:1px solid var(--line)}
+.trow span:first-child{border-left:0;color:var(--ink)}
+.trow.kopf{background:#0e1124;font:700 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.trow.kopf span{padding:12px 14px}
+.trow .wir{background:#12172c;color:#e8e4f3}
+.trow.kopf .wir{color:var(--lime)}
+.tabelle+.dim{margin-top:12px}
+
+/* Vertrauen */
+.nicht{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.nicht li{padding:18px 0;border-top:1px solid var(--line)}
+.nicht b{display:block;font-size:.98rem;margin-bottom:5px}
+.nicht span{font-size:12.6px;color:var(--muted)}
+
+/* Fragen */
+.faq{margin-top:24px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 30px 18px 0;font-weight:600;font-size:1.02rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:0;top:14px;color:var(--lime);font-size:20px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{margin:0 0 18px;font-size:13.2px;color:var(--muted);max-width:78ch}
+
+/* Kontakt */
+.kontakt{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.fakten{list-style:none;padding:0;margin:0 0 18px;font-size:12.6px;color:var(--muted)}
+.fakten li{padding:6px 0;border-bottom:1px solid var(--line)}
+#kontaktform{display:grid;gap:12px}
+.field{display:grid;gap:5px}
+.field label{font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.opt{color:var(--dim);letter-spacing:.06em}
+.field input,.field select,.field textarea{background:#0c0f1e;border:1px solid var(--line2);border-radius:2px;color:var(--ink);font:400 14px/1.5 var(--sans);padding:11px 12px;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--lime)}
+.feld2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kasten{gap:9px}
+.field label.check{display:flex;gap:9px;align-items:flex-start;font:400 12.5px/1.45 var(--sans);text-transform:none;letter-spacing:0;color:var(--muted)}
+.check input{width:auto;margin-top:2px;accent-color:#c9f74e}
+.status{font:600 12px/1.4 var(--mono);color:var(--lime);min-height:1.4em;margin:0}
+
+/* Recht + Fuß */
+.legal2{display:grid;grid-template-columns:1fr 1fr;gap:44px;font-size:12.7px;color:var(--muted)}
+.legal2 h2{font-size:1.1rem;margin-bottom:12px;color:var(--ink)}
+.legal2 a{color:var(--vio)}
+footer{border-top:1px solid var(--line);padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+
+@media(max-width:1000px){
+  .hero .kopf{grid-template-columns:1fr;gap:34px}
+  .pk,.waende,.faelle,.minuten,.regeln,.zusatz{grid-template-columns:1fr 1fr}
+  .kontakt,.legal2{grid-template-columns:1fr}
+  .nicht{grid-template-columns:1fr}
+  .nav nav{display:none}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(3){border-left:0}
+}
+@media(max-width:640px){
+  .pk,.waende,.faelle,.minuten,.regeln,.zusatz,.feld2,.stats .wrap{grid-template-columns:1fr}
+  .minuten>div,.minuten>div:nth-child(2n),.minuten>div:nth-child(3n){padding:20px 0;border-left:0}
+  .trow{grid-template-columns:1.3fr 1fr 1fr}
+  .trow span:nth-child(3){display:none}
+  h1{font-size:2rem}
+  .hero{padding-top:38px}
+}
+
+.legal{padding:56px 0;background:#0a0c18}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>stofner<b>.ai</b></a>
+    <nav>
+      <a href="#pakete">Pakete</a>
+      <a href="#wen">Für wen</a>
+      <a href="#lage">Lage</a>
+      <a href="#notfall">Notfall</a>
+      <a href="#fragen">Fragen</a>
+    </nav>
+    <a class="btn solid" href="#kontakt">Schnelltest</a>
+  </div>
+</header>
+
+<div class="ticker" role="region" aria-label="Live-Ticker: aktuelle Sicherheitsvorfälle">
+  <span class="live"><i aria-hidden="true"></i>Live</span>
+  <div class="tv"><div class="tt" id="tt"></div></div>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="kopf">
+      <div>
+        <p class="eyebrow">Sicherheits-Check für Betriebe mit Online-Verkauf</p>
+        <h1>Ihr Shop ist offen.<br>Merken Sie es <em>vor dem Kunden</em>.</h1>
+        <p class="lead">Sechs Länder, Kühlregale auf 50 °C. Eine Preisvergleichs-Plattform, aus der Kontodaten abfließen. Ein Hersteller, dessen eigene Download-Seite Fremdcode ausliefert. Kein Betrieb ist zu klein, um übersehen zu werden – und die meisten merken es erst, wenn die erste Phishing-Mail beim Kunden landet.</p>
+        <div class="actions">
+          <a class="btn solid" href="#kontakt">Kostenlosen Schnelltest holen</a>
+          <a class="btn line" href="#pakete">Die drei Pakete</a>
+        </div>
+        <ul class="facts">
+          <li>Read-only, ohne Login</li>
+          <li>Befund belegt</li>
+          <li>Lieferung in 24 Stunden</li>
+          <li>Kein Abo-Zwang</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="visuell">
+          <img src="img/v3/hero.webp" alt="Kabelstränge in einem Serverschrank" width="1600" height="1000">
+          <aside class="panel" aria-label="Lage-Panel">
+            <div class="panel-top"><span class="dot" aria-hidden="true"></span><span>Lage</span><span class="z" id="stamp">Stand wird geladen</span></div>
+            <div class="panel-meta"><span id="p-land">—</span><span class="c" id="p-datum">—</span></div>
+            <h3 id="p-titel">Vorfälle werden geladen …</h3>
+            <p class="src" id="p-quelle">—</p>
+            <div class="pbar"><i id="p-bar"></i></div>
+            <div class="panel-foot">
+              <span>wechselt alle 7 Sekunden</span>
+              <span class="n" id="p-nr">1 / 1</span>
+              <button type="button" id="p-pause" aria-label="Anhalten">❚❚</button>
+            </div>
+          </aside>
+        </div>
+        <div class="fuenf">
+          <p class="fuenf-kopf">Das prüft der kostenlose Schnelltest</p>
+          <ol>
+            <li>Offene Sicherungs- und Konfigurationsdateien</li>
+            <li>Header, Zertifikat, Weiterleitungen</li>
+            <li>Cookies ohne sichere Flags</li>
+            <li>Fälschbarer Absender Ihrer Domain</li>
+            <li>Formular: wohin gehen die Daten</li>
+          </ol>
+          <p class="fuenf-fuss">Fünf Punkte, ein belegter Befund, keine Rechnung.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div><b>6</b><span>Länder, in denen Kühlregale im November hochgedreht wurden</span></div>
+    <div><b>50 °C</b><span>heiß in der Auslage, während die Steuerung fremd war</span></div>
+    <div><b>63.000 €</b><span>Ware, die ein Markt danach wegwerfen musste</span></div>
+    <div><b>3 Tage</b><span>lag ein Online-Shop nach dem Angriff still</span></div>
+  </div>
+</section>
+
+<section id="pakete">
+  <div class="wrap">
+    <p class="eyebrow">Drei Pakete, drei Stufen</p>
+    <h2>Blick von außen, Weg des Geldes, Daten mit Pflichten</h2>
+    <p class="lead">Gleiche Reihenfolge wie das Risiko: erst, was jeder Fremde im Netz sieht. Dann die Strecke, auf der Geld und Konten durchlaufen. Dann die Daten, für die es Fristen und Verträge gibt. Jedes Paket steht allein, jedes liefert einen Bericht, den Sie behalten.</p>
+
+    <div class="pk">
+      <article>
+        <p class="tag">Stufe 1</p>
+        <h3>Blick-Check</h3>
+        <p class="sub">Was ein Fremder ohne Zugang über Ihre Seite erfährt.</p>
+        <p class="zeit">Lieferung in 24 Stunden</p>
+        <p class="inhalt">Das ist enthalten</p>
+        <ul>
+          <li>Offene Sicherungs- und Konfigurationsdateien</li>
+          <li>Header, HSTS, Zertifikat, Weiterleitungen</li>
+          <li>Cookies ohne sichere Flags</li>
+          <li>Mail-Spoofing: ist Ihr Name fälschbar?</li>
+          <li>Admin-Bereiche und Testseiten im Netz</li>
+          <li>Bericht als Liste, nach Aufwand sortiert</li>
+        </ul>
+        <p class="umfang">60 Minuten Arbeit, read-only, ohne Zugangsdaten</p>
+        <p class="fuss">Passt, wenn Sie zuerst wissen wollen, wie sichtbar Sie für einen Angreifer sind.</p>
+        <a class="btn ghost" href="#kontakt">Stufe 1 anfragen</a>
+      </article>
+
+      <article class="hot">
+        <p class="tag">Stufe 2 · am meisten gebucht</p>
+        <h3>Checkout-Check</h3>
+        <p class="sub">Die Strecke, auf der Einkauf, Buchung und Kartenzahlung laufen.</p>
+        <p class="zeit">Lieferung in 48 Stunden</p>
+        <p class="inhalt">Das ist enthalten</p>
+        <ul>
+          <li>Kartendaten: wo erfasst, wo gespeichert, wer sieht sie</li>
+          <li>Drittanbieter-Skripte im Checkout zugeordnet</li>
+          <li>Einwilligung vor Analytics und Werbepixeln</li>
+          <li>Datensparsamkeit im Formular</li>
+          <li>Testbestellung durch die ganze Strecke</li>
+          <li>Zwei Korrekturrunden inklusive</li>
+        </ul>
+        <p class="umfang">2 Tage Arbeit, Testbestellung, zwei Nachrunden</p>
+        <p class="fuss">Passt, wenn Ware, Zimmer oder Termine direkt bezahlt oder angezahlt werden.</p>
+        <a class="btn solid" href="#kontakt">Stufe 2 anfragen</a>
+      </article>
+
+      <article>
+        <p class="tag">Stufe 3</p>
+        <h3>Daten-Check</h3>
+        <p class="sub">Kunden, Gäste, Patienten: Löschfristen, Rechte, Zugriffe.</p>
+        <p class="zeit">Lieferung in 5 Tagen</p>
+        <p class="inhalt">Das ist enthalten</p>
+        <ul>
+          <li>Welche Daten mit welcher Frist liegen wo</li>
+          <li>Zugriffsrechte im Team, alte Konten, Altgeräte</li>
+          <li>Auftragsverarbeitung je Dienstleister</li>
+          <li>Backup: vorhanden, getestet, verschlüsselt</li>
+          <li>Notfallblatt: wen rufen Sie an, wer fängt ab</li>
+          <li>Nachprüfung nach 30 Tagen, ob Mängel zu sind</li>
+        </ul>
+        <p class="umfang">1 Woche Arbeit, Begehung vor Ort oder per Video</p>
+        <p class="fuss">Passt, wenn Sie Daten dauerhaft halten und darüber Auskunft geben müssen.</p>
+        <a class="btn ghost" href="#kontakt">Stufe 3 anfragen</a>
+      </article>
+    </div>
+
+    <div class="zusatz">
+      <span><b>Zusatz: Behebung</b>Gefundene Punkte umsetzen statt nur auflisten, nach Stunden, vorher gedeckelt.</span>
+      <span><b>Zusatz: Nachprüfung</b>Alle 30 Tage dieselbe Prüfung, damit der Bericht nicht veraltet.</span>
+      <span><b>Zusatz: Schulung</b>90 Minuten fürs Team: Passwörter, Phishing, was niemand anklickt.</span>
+    </div>
+    <p class="preis-note"><b>Preise:</b> sie hängen am Umfang – Zahl der Shops, Sprachen, Buchungssystem, Teamgröße. Sie bekommen sie im ersten Gespräch als Festpreis für das ganze Paket, nicht als offenes Aufwandsangebot. Bis dahin entsteht keine Rechnung.</p>
+  </div>
+</section>
+
+<section id="wen">
+  <div class="wrap">
+    <p class="eyebrow">Für wen</p>
+    <h2>Über Ihre Seite laufen Daten, die jemand haben will</h2>
+    <p class="lead">Das ist die einzige Bedingung. Branche, Größe und Ort sind egal – geprüft wird, was bei Ihnen tatsächlich offen liegt.</p>
+
+    <div class="waende">
+      <div class="wand">
+        <img src="img/v3/f-shop.webp" alt="Gasse mit Schaufenstern" width="720" height="540" loading="lazy">
+        <i>01</i><b>Online-Shops</b>
+        <span>Kundendaten, Bestellungen, Kartendaten. Der häufigste Fall: Skripte im Checkout, die niemand zuordnen kann.</span>
+      </div>
+      <div class="wand">
+        <img src="img/v3/f-hotel.webp" alt="Leere Hotelrezeption" width="720" height="540" loading="lazy">
+        <i>02</i><b>Hotels und Pensionen</b>
+        <span>Buchungssystem, Kartenanzahlung, Gästemappe mit Meldedaten. Oft hängt alles an einem Portal-Zugang.</span>
+      </div>
+      <div class="wand">
+        <img src="img/v3/f-praxis.webp" alt="Zahlenschloss auf Laptoptastatur" width="720" height="540" loading="lazy">
+        <i>03</i><b>Praxen und Kanzleien</b>
+        <span>Terminanfragen mit Diagnose, Mandantendaten, Aufbewahrungsfristen. Datensparsamkeit ist hier Pflicht, nicht Kür.</span>
+      </div>
+      <div class="wand">
+        <img src="img/v3/f-handwerk.webp" alt="Verkabelung im Serverschrank" width="720" height="540" loading="lazy">
+        <i>04</i><b>Handwerk und Zulieferer</b>
+        <span>Angebotsanfragen mit Grundrissen, Rechnungen, Kontoauszüge per Mail. Absenderfälschung ist hier die Eintrittstür.</span>
+      </div>
+      <div class="wand">
+        <img src="img/v3/f-gastro.webp" alt="Ungeordnete Netzwerkkabel" width="720" height="540" loading="lazy">
+        <i>05</i><b>Gastronomie und Lieferdienste</b>
+        <span>Reservierungen, Lieferadressen, Kassensystem mit Anbindung. Ein Zugang, viele Geräte, selten gepflegt.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lage">
+  <div class="wrap">
+    <p class="eyebrow">Warum jetzt</p>
+    <h2>Die letzten 90 Tage, öffentlich nachlesbar</h2>
+    <p class="lead">Keine Studien, keine Hochrechnung. Meldungen mit Datum, Land und Quelle. Der Ticker oben läuft durch dieselbe Liste.</p>
+
+    <div class="faelle">
+      <article>
+        <p class="fmeta"><b>06.12.</b> · Australien</p>
+        <h3>Monash IVF: Fruchtbarkeits- und Patientendaten offen</h3>
+        <p class="fq">BleepingComputer</p>
+        <a href="https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>05.12.</b> · USA</p>
+        <h3>Mixpanel: neuer Einbruch, wieder Kundendaten</h3>
+        <p class="fq">BleepingComputer</p>
+        <a href="https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>05.12.</b> · Hersteller</p>
+        <h3>G.SKILL: eigene Website liefert Fremdcode in Downloads aus</h3>
+        <p class="fq">BleepingComputer</p>
+        <a href="https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>05.12.</b> · Router</p>
+        <h3>GL.iNet: nach Einbruch Reverse Shells auf Routern</h3>
+        <p class="fq">BleepingComputer</p>
+        <a href="https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>04.12.</b> · Deutschland</p>
+        <h3>Verivox: persönliche Daten und IBANs entwendet</h3>
+        <p class="fq">heise security</p>
+        <a href="https://www.heise.de/security/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>04.12.</b> · Deutschland</p>
+        <h3>BreachForums selbst gehackt: 711.000 E-Mail-Adressen</h3>
+        <p class="fq">tarnkappe.info</p>
+        <a href="https://tarnkappe.info/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>01.12.</b> · Deutschland</p>
+        <h3>dm und Rossmann: Kundendaten über Dienstleister Bazaarvoice</h3>
+        <p class="fq">t-online</p>
+        <a href="https://www.t-online.de/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>30.11.</b> · Deutschland</p>
+        <h3>Deichmann: Zugriff auf Kundendaten im eigenen Shop, Warnung vor Phishing</h3>
+        <p class="fq">WDR</p>
+        <a href="https://www1.wdr.de/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>26.11.</b> · Deutschland</p>
+        <h3>SAP meldet fremde Aktivität im eigenen Netz</h3>
+        <p class="fq">MarketScreener</p>
+        <a href="https://www.marketscreener.com/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>21.11.</b> · Deutschland</p>
+        <h3>Hugendubel: Onlineshop und E-Book-Dienste tageweise lahmgelegt</h3>
+        <p class="fq">retail-news</p>
+        <a href="https://www.retail-news.de/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>18.11.</b> · Japan</p>
+        <h3>Rakuten Securities: Kundendaten nach Einbruch abgeflossen</h3>
+        <p class="fq">Japan Times</p>
+        <a href="https://www.japantimes.co.jp/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>17.11.</b> · Deutschland</p>
+        <h3>Greiz: Notaufnahme nach Hackerangriff geschlossen, Tage später erst entschieden</h3>
+        <p class="fq">MDR</p>
+        <a href="https://www.mdr.de/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>12.11.</b> · Japan</p>
+        <h3>Japan Post: fremder Zugriff auf LINE-Konten von Kunden</h3>
+        <p class="fq">Asia Nikkei</p>
+        <a href="https://asia.nikkei.com/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>07.11.</b> · Japan</p>
+        <h3>SMBC, Resona, Bank of Yokohama: Konten im Visier</h3>
+        <p class="fq">Nikkei</p>
+        <a href="https://www.nikkei.com/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>November</b> · sechs Länder</p>
+        <h3>Kühlregale auf 50 °C: Steuerung übernommen, Ware verdorben</h3>
+        <p class="fq">NDR</p>
+        <a href="https://www.ndr.de/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>November</b> · Italien</p>
+        <h3>Supermarkt-Kühlzellen: Fernzugriff auf die Kältetechnik</h3>
+        <p class="fq">Fachpresse</p>
+        <a href="https://www.heise.de/security/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>29.10.</b> · Österreich</p>
+        <h3>Feratel: Buchungsplattform, Hotels in Tirol betroffen</h3>
+        <p class="fq">Tiroler Tageszeitung</p>
+        <a href="https://www.tt.com/" rel="noopener">zur Meldung</a>
+      </article>
+      <article>
+        <p class="fmeta"><b>Oktober</b> · Spanien</p>
+        <h3>Renfe: erster größerer Zugriff mit KI-Unterstützung auf Bahn-Infrastruktur</h3>
+        <p class="fq">Fachpresse</p>
+        <a href="https://www.heise.de/security/" rel="noopener">zur Meldung</a>
+      </article>
+    </div>
+    <p class="dim">Auswahl aus der öffentlichen Berichterstattung, Stand 06.12.2026. Quellen sind die genannten Redaktionen.</p>
+  </div>
+</section>
+
+<section id="notfall">
+  <div class="wrap">
+    <p class="eyebrow">Wenn es schon passiert ist</p>
+    <h2>Die ersten 60 Minuten</h2>
+    <p class="lead">Die Reihenfolge entscheidet, wie teuer es wird. Nicht die Technik – die Reihenfolge. Aufschreiben, aufhängen, im Zweifel abarbeiten.</p>
+  </div>
+  <div class="band">
+    <img src="img/v3/band.webp" alt="Blick in einen Serverschrank" width="1600" height="654" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="minuten">
+      <div><b>01</b><h3>Zugänge sperren, nicht löschen</h3><p>Passwörter ändern, Sitzungen beenden, aber Konten stehen lassen. Wer löscht, nimmt Spuren mit.</p></div>
+      <div><b>02</b><h3>Hoster und Shop-System anrufen</h3><p>Die haben Logs und können sperren. Verlangen Sie eine Fallnummer und schreiben Sie die Uhrzeit mit.</p></div>
+      <div><b>03</b><h3>Beweise sichern</h3><p>Screenshots mit Uhrzeit, Logauszüge, die Erpresser-Mail samt Kopfzeilen. Nichts überschreiben.</p></div>
+      <div><b>04</b><h3>Zahlungswege trennen</h3><p>Kartenzahlung im Shop prüfen, Zahlungsdienstleister informieren. Der Checkout ist der beliebteste Weg.</p></div>
+      <div><b>05</b><h3>Datenschutz und Versicherung</h3><p>Meldefristen laufen. Polizei, Datenschutzbehörde und die Cyber-Versicherung erwarten dieselbe Chronologie.</p></div>
+      <div><b>06</b><h3>Kunden informieren, bevor es Dritte tun</h3><p>Kurz, konkret, ohne Techniksprech: was bekannt ist, was zu tun ist. Phishing-Mails kommen sonst schneller an.</p></div>
+    </div>
+    <p class="notfall-note">Diesen Ablauf bekommen Kunden von Stufe 2 und 3 als laminiertes Blatt mit den eigenen Nummern darauf – <a href="#kontakt">Schnelltest anfragen</a> und es liegt im ersten Gespräch vor.</p>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="wrap">
+    <p class="eyebrow">Ablauf</p>
+    <h2>Vier Schritte, kein Blindflug</h2>
+    <div class="schritte">
+      <div class="schritt"><b>01</b><div><h3>Schnelltest, kostenlos</h3><p>Fünf Punkte, read-only, ohne Login. Sie sehen danach, ob und wo es sich lohnt, weiterzugehen.</p></div></div>
+      <div class="schritt"><b>02</b><div><h3>Gespräch, 20 Minuten</h3><p>Was Sie verkaufen, welche Systeme laufen, was schon bekannt ist. Daraus ergibt sich die Stufe – und der Festpreis.</p></div></div>
+      <div class="schritt"><b>03</b><div><h3>Prüfung, ohne Betriebsstillstand</h3><p>Von außen, in den Randzeiten. Testbestellungen werden angekündigt. Ihr Team arbeitet weiter.</p></div></div>
+      <div class="schritt"><b>04</b><div><h3>Bericht und Nachgespräch</h3><p>Nach Aufwand sortiert, mit Beleg je Punkt. Danach das Gespräch: was zuerst, was kann warten, was kostet was.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="regeln">
+  <div class="wrap">
+    <p class="eyebrow">Regeln</p>
+    <h2>Sechs Zusagen, die im Bericht stehen</h2>
+    <div class="regeln">
+      <div><b>01</b><p>Read-only: geprüft wird, was ohne Zugangsdaten erreichbar ist.</p></div>
+      <div><b>02</b><p>Kein Punkt ohne Beleg. Wo etwas offen lag, steht die Adresse und die Antwort des Servers.</p></div>
+      <div><b>03</b><p>Nach Aufwand sortiert, nicht nach Schlagwort. Was billig zu schließen ist, steht oben.</p></div>
+      <div><b>04</b><p>Keine Funde veröffentlichen, bevor Sie es freigeben.</p></div>
+      <div><b>05</b><p>Keine Daten mitnehmen, außer dem, was in den Bericht gehört.</p></div>
+      <div><b>06</b><p>Fristen und Form: Bericht als PDF, Nachgespräch innerhalb von 14 Tagen, Antworten auf Rückfragen in 24 Stunden.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="vergleich">
+  <div class="wrap">
+    <p class="eyebrow">Selbst, Werkzeug oder Prüfung</p>
+    <h2>Warum ein Formular-Scanner nicht reicht</h2>
+    <p class="lead">Alle drei Wege haben ihren Platz. Der Unterschied ist, wer am Ende entscheidet, was davon gilt.</p>
+    <div class="tabelle">
+      <div class="trow kopf"><span></span><span>Selbst machen</span><span>Gratis-Werkzeug</span><span class="wir">Prüfung</span></div>
+      <div class="trow"><span>Offene Dateien finden</span><span>möglich, Zeitfrage</span><span>gut</span><span class="wir">gut, mit Priorität</span></div>
+      <div class="trow"><span>Fehlalarme einordnen</span><span>schwierig</span><span>typisch</span><span class="wir">Vergleich mit Baseline</span></div>
+      <div class="trow"><span>Drittanbieter im Checkout zuordnen</span><span>kaum</span><span>nein</span><span class="wir">ja, je Anbieter</span></div>
+      <div class="trow"><span>Priorität nach Aufwand</span><span>selten</span><span>nein</span><span class="wir">Kern des Berichts</span></div>
+      <div class="trow"><span>Haftung für die Aussage</span><span>keine</span><span>keine</span><span class="wir">Bericht mit Verantwortung</span></div>
+      <div class="trow"><span>Zeitaufwand bei Ihnen</span><span>Stunden</span><span>Minuten</span><span class="wir">20 Minuten Gespräch</span></div>
+    </div>
+    <p class="dim">Priorität – steht so auch im Bericht, mit jedem Fund: was ruft der Kunde, was ist still.</p>
+  </div>
+</section>
+
+<section id="vertrauen">
+  <div class="wrap">
+    <p class="eyebrow">Vertrauenssache</p>
+    <h2>Was wir nicht anfassen</h2>
+    <p class="lead">Ein Sicherheitsdienst, der im Vorbeigehen Ihr Projektmanagement aufräumt, ist ein zweites Projekt. Diese Grenzen sind Zusage, nicht Zurückhaltung.</p>
+    <ul class="nicht">
+      <li><b>Kein Zugang, wo es ohne geht</b><span>Stufe 1 und 2 laufen ohne Konto. Erst Stufe 3 sieht Daten – mit eigenem, untergeordnetem Leserecht.</span></li>
+      <li><b>Keine Software auf Ihren Geräten</b><span>Kein Agent, kein Baukasten, keine Extension. Geprüft wird gegen das, was öffentlich antwortet.</span></li>
+      <li><b>Kein Datenexport</b><span>Kundenlisten bleiben bei Ihnen. Ausgewertet wird beim Kunden, nicht auf einem privaten Rechner.</span></li>
+      <li><b>Keine Reparatur ohne Auftrag</b><span>Finden Sie die Behebung woanders, ist das in Ordnung. Der Bericht gehört Ihnen.</span></li>
+      <li><b>Kein Wettbewerber im Nacken</b><span>Auch wenn ein Hersteller angeboten wird: Empfehlung folgt dem Befund, nicht der Marge.</span></li>
+      <li><b>Kein Abo als Bedingung</b><span>Jede Stufe ist einmalig. Die Nachprüfung ist ein Angebot, kein Vertrag.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="fragen">
+  <div class="wrap">
+    <p class="eyebrow">Fragen</p>
+    <h2>Die drei, die immer kommen</h2>
+    <div class="faq">
+      <details><summary>Wir sind zu klein für Angreifer.</summary>
+        <p>Deshalb lohnt es: Kleine Betriebe laufen auf Standard-Systemen mit Standard-Passwörtern und sind damit billig zu erbeuten. Deichmann bekommt eine Warnung, das Hotel um die Ecke merkt es erst über die Phishing-Mails seiner Gäste.</p></details>
+      <details><summary>Das machen doch die Werkzeuge in unserem Paket.</summary>
+        <p>Die finden Bekanntes. Kein davon sagt Ihnen, welcher Fund heute zählt, was Fehlalarm ist und in welcher Reihenfolge Sie es schließen. Genau diese Entscheidung kostet, nicht das Suchen.</p></details>
+      <details><summary>Wir hatten schon eine Prüfung.</summary>
+        <p>Dann der Blick auf das Datum. Nach drei Monaten ohne Pflege ist ein Bericht eine Momentaufnahme von vorgestern. Wenn der Befund damals schon offen blieb, ist heute der schlechteste Zeitpunkt für Ruhe.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <div class="kontakt">
+      <div>
+        <p class="eyebrow">Anfrage</p>
+        <h2>Schnelltest oder direkt ein Gespräch</h2>
+        <p class="lead">Das Formular kostet Sie zwei Minuten. Der Schnelltest kostenlos, der Befund in 24 Stunden.</p>
+        <ul class="fakten">
+          <li>Adresse Ihrer Seite</li>
+          <li>Was Sie verkaufen</li>
+          <li>Wunsch: Schnelltest oder Gespräch</li>
+        </ul>
+        <p class="dim">Übertragung über Web3Forms. Daten gelöscht, sobald erledigt.</p>
+      </div>
+      <form id="kontaktform" novalidate>
+        <div class="field">
+          <label for="f-plan">Das möchte ich</label>
+          <select id="f-plan" name="plan">
+            <option value="schnelltest" selected>Kostenloser Schnelltest</option>
+            <option value="stufe1">Stufe 1 · Blick-Check</option>
+            <option value="stufe2">Stufe 2 · Checkout-Check</option>
+            <option value="stufe3">Stufe 3 · Daten-Check</option>
+            <option value="gespraech">Erst ein Gespräch</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name"></div>
+        <div class="feld2">
+          <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email"></div>
+          <div class="field"><label for="f-betrieb">Betrieb</label><input id="f-betrieb" name="betrieb"></div>
+        </div>
+        <div class="field"><label for="f-seite">Adresse Ihrer Seite <span class="opt">optional</span></label><input id="f-seite" name="seite" inputmode="url" placeholder="ihr-shop.it"></div>
+        <div class="field"><label for="f-text">Worum geht es</label><textarea id="f-text" name="nachricht" rows="4"></textarea></div>
+        <div class="field kasten">
+          <label class="check"><input type="checkbox" id="f-brief" name="lagbrief" checked> Monatlicher Lage-Brief, vier Sätze, jederzeit kündbar</label>
+          <label class="check"><input type="checkbox" id="f-ok" required> Ich habe den Datenschutz gelesen</label>
+        </div>
+        <button class="btn solid" type="submit">Absenden</button>
+        <p class="status" id="f-status" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="legal" id="impressum">
+  <div class="wrap">
+    <div class="legal2">
+      <div>
+        <h2>Impressum</h2>
+        <p>Lorenzo Stofner<br>[[STRASSE_NR]]<br>[[PLZ]] [[ORT]] (BZ)<br>Italien<br>E-Mail: stofnerai@gmail.com<br>PEC: [[PEC]]</p>
+        <p class="dim">Gelegentliche Tätigkeit ohne P.IVA nach Art. 44 D.L. 269/2003. Kein MwSt.-Ausweis, der Auftraggeber behält 20 % als Steuerabzug ein.</p>
+      </div>
+      <div>
+        <h2>Datenschutz, kurz</h2>
+        <p>Formular: Name, Betrieb, E-Mail, Seite, Anfragetext, über Web3Forms übermittelt, gelöscht sobald erledigt. Server-Protokolle beim Hoster Netlify. Keine Analytics, keine Werbepixel, keine externen Schriften.</p>
+        <p>Prüfung erfolgt read-only gegen öffentliche Adressen. Gefundene Daten werden nicht veröffentlicht, bevor Sie zustimmen.</p>
+        <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <span>stofner.ai · Südtirol</span>
+    <span>Vorentwurf, 06.12.2026</span>
+  </div>
+</footer>
+
+<noscript><style>.tt{animation:none}</style></noscript>
+<script>
+const FAELLE = [
+ ["06.12.","Australien","Monash IVF: Fruchtbarkeits- und Patientendaten offen","BleepingComputer"],
+ ["05.12.","USA","Mixpanel: neuer Einbruch, wieder Kundendaten","BleepingComputer"],
+ ["05.12.","Hersteller","G.SKILL: eigene Website liefert Fremdcode in Downloads aus","BleepingComputer"],
+ ["05.12.","Router","GL.iNet: nach Einbruch Reverse Shells auf Routern","BleepingComputer"],
+ ["04.12.","Deutschland","Verivox: persönliche Daten und IBANs entwendet","heise security"],
+ ["04.12.","Deutschland","BreachForums selbst gehackt: 711.000 E-Mail-Adressen","tarnkappe.info"],
+ ["01.12.","Deutschland","dm und Rossmann: Kundendaten über Dienstleister","t-online"],
+ ["30.11.","Deutschland","Deichmann: Zugriff auf Kundendaten im eigenen Shop, Phishing-Warnung","WDR"],
+ ["26.11.","Deutschland","SAP meldet fremde Aktivität im eigenen Netz","MarketScreener"],
+ ["21.11.","Deutschland","Hugendubel: Onlineshop drei Tage lahmgelegt","retail-news"],
+ ["18.11.","Japan","Rakuten Securities: Kundendaten abgeflossen","Japan Times"],
+ ["17.11.","Deutschland","Greiz: Notaufnahme nach Angriff geschlossen","MDR"],
+ ["12.11.","Japan","Japan Post: fremder Zugriff auf LINE-Konten","Asia Nikkei"],
+ ["07.11.","Japan","SMBC, Resona, Bank of Yokohama: Konten im Visier","Nikkei"],
+ ["November","sechs Länder","Kühlregale auf 50 °C: Steuerung übernommen","NDR"],
+ ["November","Italien","Kühlzellen im Supermarkt: Fernzugriff auf Kältetechnik","Fachpresse"],
+ ["29.10.","Österreich","Feratel: Buchungsplattform, Hotels in Tirol betroffen","Tiroler Tageszeitung"],
+ ["Oktober","Spanien","Renfe: Zugriff mit KI-Unterstützung","Fachpresse"]
+];
+
+/* Ticker */
+const tt = document.getElementById("tt");
+const stueck = FAELLE.map(f => `<span><u>${f[0]}</u> · <em>${f[1]}</em> ${f[2]} <b>${f[3]}</b></span>`).join("");
+tt.innerHTML = stueck + stueck;
+const dauer = FAELLE.length * 8;
+tt.style.animationDuration = dauer + "s";
+
+/* Panel */
+let i = 0, laeuft = true, t, start;
+const bar = document.getElementById("p-bar");
+const el = {
+  land: document.getElementById("p-land"), datum: document.getElementById("p-datum"),
+  titel: document.getElementById("p-titel"), quelle: document.getElementById("p-quelle"),
+  nr: document.getElementById("p-nr"), pause: document.getElementById("p-pause"),
+  stamp: document.getElementById("stamp")
+};
+const jetzt = new Date();
+el.stamp.textContent = "Stand " + String(jetzt.getDate()).padStart(2,"0") + "." +
+  String(jetzt.getMonth()+1).padStart(2,"0") + ".";
+function zeige(){
+  const f = FAELLE[i];
+  el.land.textContent = f[1]; el.datum.textContent = f[0];
+  el.titel.textContent = f[2]; el.quelle.textContent = "Quelle: " + f[3];
+  el.nr.textContent = (i+1) + " / " + FAELLE.length;
+  bar.style.transition = "none"; bar.style.width = "0";
+  requestAnimationFrame(() => { bar.style.transition = "width 7s linear"; bar.style.width = "100%"; });
+}
+function takt(){
+  clearInterval(t);
+  t = setInterval(() => { if(!laeuft) return; i = (i+1) % FAELLE.length; zeige(); }, 7000);
+}
+zeige(); takt();
+el.pause.addEventListener("click", () => {
+  laeuft = !laeuft;
+  el.pause.textContent = laeuft ? "❚❚" : "▶";
+  el.pause.setAttribute("aria-label", laeuft ? "Anhalten" : "Weiterlaufen");
+  bar.style.transition = "none";
+  if (laeuft) zeige(); else bar.style.width = getComputedStyle(bar).width;
+});
+
+/* Formular */
+const form = document.getElementById("kontaktform");
+const status = document.getElementById("f-status");
+const KEY = "1c9e4c3a-7f4b-41a8-8b30-3623d22f4b34";
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!document.getElementById("f-ok").checked) { status.textContent = "Bitte Datenschutz bestätigen."; return; }
+  if (!form.name.value.trim() || !form.email.value.includes("@")) { status.textContent = "Name und E-Mail fehlen."; return; }
+  status.textContent = "Wird gesendet …";
+  const d = Object.fromEntries(new FormData(form));
+  d.access_key = KEY; d.betreff = "Anfrage über stofner.ai: " + d.plan;
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(d)
+    });
+    const j = await r.json();
+    if (j.success) { form.reset(); status.textContent = "Angekommen. Antwort in 24 Stunden."; }
+    else status.textContent = "Hat nicht geklappt: " + (j.message || "unbekannt");
+  } catch (err) { status.textContent = "Netzfehler. Direkt an stofnerai@gmail.com schreiben."; }
+});
+</script>
+</body>
+</html>

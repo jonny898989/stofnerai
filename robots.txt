@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_screens/
+
+Sitemap: https://stofnerai.com/sitemap.xml

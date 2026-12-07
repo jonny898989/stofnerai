@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachweis Ihrer Seite – in vier Schritten | stofner.ai</title>
+<meta name="description" content="Vier Schritte, zwei Minuten: Nachweis, dass die Seite Ihnen gehört, bevor gescannt wird. DNS-Eintrag, Datei oder Mail von der Domain.">
+<link rel="canonical" href="https://stofnerai.com/nachweis.html">
+<link rel="alternate" hreflang="de" href="https://stofnerai.com/nachweis.html">
+<link rel="alternate" hreflang="it" href="https://stofnerai.com/it/nachweis.html">
+<link rel="alternate" hreflang="en" href="https://stofnerai.com/en/nachweis.html">
+<link rel="alternate" hreflang="x-default" href="https://stofnerai.com/nachweis.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stofnerai.com/nachweis.html">
+<meta property="og:title" content="Nachweis Ihrer Seite – in vier Schritten">
+<meta property="og:description" content="Zwei Minuten: DNS-Eintrag, Datei oder Mail von der Domain. Danach der Befund in 24 Stunden.">
+<meta property="og:image" content="https://stofnerai.com/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{
+  --bg:#08090f;--card:#101327;--line:#242a44;--line2:#333a5e;
+  --ink:#f4f2f9;--muted:#a6a1b6;--dim:#6f6a88;
+  --vio:#9a68ff;--ak:#2fb3a0;--amber:#ffb454;--red:#ff3b52;--ok:#4ade80;
+  --mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--ak);outline-offset:2px}
+.wrap{width:min(760px,calc(100% - 40px));margin:0 auto}
+header{border-bottom:1px solid var(--line);padding:16px 0}
+header .wrap{display:flex;align-items:center;gap:16px;width:min(760px,calc(100% - 40px))}
+.brand{display:flex;align-items:center;gap:9px;font:800 15px/1 var(--sans);letter-spacing:-.02em;text-decoration:none}
+.brand i{width:9px;height:9px;background:var(--vio);display:block;border-radius:2px}
+.brand b{color:var(--vio);font-weight:800}
+.kopf-rechts{display:flex;align-items:center;gap:16px}
+.sprachen{display:flex;gap:8px;font:700 10.5px/1 var(--mono);letter-spacing:.1em}
+.sprachen a{text-decoration:none}
+.sprachen a:hover{color:var(--ak)!important}
+.zurueck{margin-left:auto;font:700 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-decoration:none}
+.zurueck:hover{color:var(--ink)}
+main{padding:38px 0 70px}
+.eyebrow{font:700 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ak);margin:0 0 14px}
+h1{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:0 0 14px}
+.lead{color:var(--muted);font-size:17px;margin:0 0 26px}
+.balken{display:flex;gap:5px;margin:0 0 8px}
+.balken span{height:3px;flex:1;background:var(--line);border-radius:2px;transition:.25s}
+.balken span.an{background:var(--ak)}
+.schrittNr{font:700 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 26px}
+.stufe{border:1px solid var(--line);border-radius:4px;background:var(--card);padding:26px;margin:0 0 18px}
+.stufe[hidden]{display:none}
+h2{font-size:1.25rem;font-weight:750;letter-spacing:-.01em;margin:0 0 8px}
+.hilfe{color:var(--muted);font-size:14.5px;margin:0 0 20px}
+label{display:block;font:700 11px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+input,textarea,select{width:100%;background:#0a0d1c;border:1px solid var(--line2);border-radius:3px;color:var(--ink);padding:12px 13px;font:400 15px/1.4 var(--sans)}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+.feld{margin:0 0 14px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:3px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:700 12.5px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ak);color:var(--ak)}
+.btn.solid{background:var(--vio);border-color:var(--vio);color:#fff}
+.btn.solid:hover{background:var(--ak);border-color:var(--ak);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.mailweg{border:1px solid var(--ak);border-radius:3px;background:#0a1512;padding:18px;margin:0 0 6px}
+.mailweg .lbl2{font:800 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ak);margin:0 0 9px}
+.mailweg .klein2{font-size:12.5px;color:var(--dim);margin:11px 0 0}
+.btn.breit{width:100%;padding:15px;font-size:13.5px}
+.wege{display:grid;gap:10px;margin:0 0 18px}
+.weg{border:1px solid var(--line2);border-radius:3px;background:#0a0d1c}
+.weg[open]{border-color:var(--ak)}
+.weg summary{padding:13px 15px;cursor:pointer;font:700 13px/1.3 var(--sans);display:flex;gap:11px;align-items:center;list-style:none}
+.weg summary::-webkit-details-marker{display:none}
+.weg summary .nr{font:800 10px/1 var(--mono);color:var(--bg);background:var(--ak);padding:4px 6px;border-radius:2px;flex:0 0 auto}
+.weg summary .st{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-left:auto}
+.weg .inhalt{padding:0 15px 15px;font-size:14.5px;color:var(--muted)}
+.weg code{display:block;background:#05060c;border:1px solid var(--line);border-radius:3px;padding:11px 12px;margin:9px 0;font:600 12.5px/1.55 var(--mono);color:var(--ak);word-break:break-all}
+.weg .knopfreihe{display:flex;gap:8px;flex-wrap:wrap}
+.mini{padding:8px 13px;font-size:10.5px}
+.tokenkasten{background:#05060c;border:1px dashed var(--line2);border-radius:3px;padding:15px;text-align:center;margin:0 0 20px}
+.tokenkasten .tok{font:700 15px/1.3 var(--mono);color:var(--amber);letter-spacing:.04em;word-break:break-all;display:block;margin:0 0 11px}
+.tokenkasten .lbl{font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 9px}
+.pruef{margin:14px 0 0;font-size:14px;min-height:1.4em}
+.pruef.gut{color:var(--ok)}
+.pruef.schlecht{color:var(--amber)}
+.kasten{border:1px solid var(--line);border-radius:3px;padding:15px;background:#0a0d1c}
+.check{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:var(--muted);margin:0 0 11px;cursor:pointer}
+.check input{width:17px;height:17px;flex:0 0 auto;margin:3px 0 0;accent-color:var(--ak)}
+.check:last-child{margin:0}
+.check b{color:var(--ink);font-weight:600}
+.knoepfe{display:flex;gap:10px;align-items:center;margin:0 0 6px}
+.knoepfe .zurueckbtn{margin-right:auto}
+.status{font-size:14px;min-height:1.5em;margin:12px 0 0;color:var(--amber)}
+.status.gut{color:var(--ok)}
+.danke{background:var(--card);border:1px solid var(--line2);border-left:3px solid var(--ok);padding:24px;border-radius:3px;margin-top:20px}
+.d-titel{margin:0 0 12px;font-weight:700;font-size:16px}
+.d-liste{margin:0 0 14px;padding-left:20px;display:grid;gap:9px;font-size:14px;line-height:1.5}
+.d-liste b{color:var(--ok)}
+.d-fuss{margin:0;font-size:12.5px;color:var(--dim);line-height:1.6}
+.feldmini{margin:6px 0 0;font-size:12px;color:var(--dim)}
+.status.schlecht{color:var(--red)}
+.fussnote{color:var(--dim);font-size:13px;margin:26px 0 0}
+.fussnote a{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0;font:600 10.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:min(760px,calc(100% - 40px))}
+@media(max-width:600px){.zwei{grid-template-columns:1fr}.stufe{padding:20px}}
+@media(prefers-reduced-motion:reduce){.balken span{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><i aria-hidden="true"></i>stofner<b>.ai</b></a>
+    <div class="kopf-rechts">
+      <a class="zurueck" href="/">← zurück</a>
+      <!-- SPRACHEN -->
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <p class="eyebrow">Nachweis</p>
+  <h1>Bevor wir scannen, gehört die Seite Ihnen.</h1>
+  <p class="lead">Sonst landen die Befunde bei jemandem, der sie nicht bezahlt hat. Vier Schritte, zwei Minuten, ein technischer Nachweis — und der Weg zurück ist immer offen.</p>
+
+  <div class="balken" aria-hidden="true"><span class="an"></span><span></span><span></span><span></span></div>
+  <p class="schrittNr" id="schrittNr" aria-live="polite">Schritt 1 von 4 · Ihre Seite</p>
+
+  <form id="wizard" name="nachweis" method="POST" data-netlify="true" data-netlify-honeypot="botfeld" novalidate>
+    <input type="hidden" name="form-name" value="nachweis">
+    <p hidden><label for="f-bot">Nicht ausfüllen<input id="f-bot" name="botfeld"></label></p>
+    <input type="hidden" name="token" id="f-token">
+    <input type="hidden" name="umfang" id="f-umfang">
+    <input type="hidden" name="nachweis_pruefung" id="f-pruefung">
+    <input type="hidden" name="betreff" id="f-betreff">
+    <input type="hidden" name="freigabe" id="f-freigabe">
+    <section class="stufe" id="s1">
+      <h2>Welche Seite ist es?</h2>
+      <p class="hilfe">Nur die Domain, ohne https und ohne www. Die Startseite reicht uns als Bezug.</p>
+      <div class="feld">
+        <label for="f-domain">Domain</label>
+        <input id="f-domain" name="domain" inputmode="url" autocomplete="url" placeholder="ihr-shop.it" spellcheck="false" autocapitalize="none">
+      </div>
+      <p class="status" id="st1" role="status"></p>
+      <div class="knoepfe"><button class="btn solid" type="button" id="weiter1">Weiter</button></div>
+    </section>
+
+    <section class="stufe" id="s2" hidden>
+      <h2>Weisen Sie nach, dass Sie an die Seite kommen.</h2>
+      <p class="hilfe">Ein Nachweis genügt. Die Mail ist der einfachste, ein DNS-Eintrag der stärkste. Zwei sind besser als einer.</p>
+      <div class="tokenkasten">
+        <p class="lbl">Ihr Token</p>
+        <span class="tok" id="f-tokenanzeige">–</span>
+        <button class="btn mini" type="button" id="kopieren">Token kopieren</button>
+      </div>
+      <div class="mailweg">
+        <p class="lbl2">Einfachster Weg — eine Mail</p>
+        <p class="hilfe" style="margin-bottom:12px">Knopf drücken. Es öffnet sich Ihre Mail-App, Token steht schon drin. Absender muss eine Adresse auf <b id="maildom">Ihrer Domain</b> sein.</p>
+        <a class="btn solid breit" id="mailknopf" href="#">Mail mit Token senden</a>
+        <p class="klein2" id="mailhinweis">Es reicht, wenn die Mail ankommt. Kein Hoster, kein FTP, keine Einstellungen.</p>
+      </div>
+      <p class="hilfe" style="margin:22px 0 10px">Wer technisch an die Seite kommt, kann es auch so machen — beides zählt:</p>
+      <div class="wege">
+        <details class="weg">
+          <summary><span class="nr">A</span> DNS-Eintrag<span class="st">stärkster Weg</span></summary>
+          <div class="inhalt">
+            <p>Beim Verwalter Ihrer DNS-Zone einen TXT-Eintrag anlegen. Wo Ihr Hoster die Zone zeigt, ist ein Kasten „DNS“.</p>
+            <code id="code-a">–</code>
+            <div class="knopfreihe">
+              <button class="btn mini" type="button" data-kopier="code-a">Eintrag kopieren</button>
+            </div>
+            <p style="margin-top:11px">Beispiel für die Felder: Name <b>_eigentum</b>, Typ <b>TXT</b>, Wert <b>der kopierte Text ab dem Gleichheitszeichen</b>, TTL <b>300</b>.</p>
+          </div>
+        </details>
+        <details class="weg">
+          <summary><span class="nr">B</span> Datei auf dem Webspace<span class="st">mittel</span></summary>
+          <div class="inhalt">
+            <p>Diese Datei ablegen, Inhalt genau so:</p>
+            <code id="code-b">–</code>
+            <div class="knopfreihe">
+              <button class="btn mini" type="button" data-kopier="code-b">Inhalt kopieren</button>
+            </div>
+            <p style="margin-top:11px">Pfad: <b>/.well-known/eigentum.txt</b>. Wer per FTP oder im Baukasten hochladen kann, schafft das in einer Minute.</p>
+          </div>
+        </details>
+        <details class="weg">
+          <summary><span class="nr">C</span> Token von Hand schicken<span class="st">wenn der Knopf nicht öffnet</span></summary>
+          <div class="inhalt">
+            <p>Token kopieren und selbst an <b>stofnerai@gmail.com</b> schicken — von einer Adresse auf Ihrer Domain, Betreff:</p>
+            <code id="code-c">–</code>
+            <div class="knopfreihe">
+              <button class="btn mini" type="button" data-kopier="code-c">Betreff kopieren</button>
+            </div>
+          </div>
+        </details>
+      </div>
+      <p class="hilfe" style="margin-bottom:10px">Nach dem Eintragen prüfen:</p>
+      <button class="btn mini" type="button" id="pruefen">DNS-Eintrag jetzt prüfen</button>
+      <p class="pruef" id="pruef" role="status"></p>
+      <div class="knoepfe" style="margin-top:18px">
+        <button class="btn" type="button" class="zurueckbtn" id="zurueck2a">Zurück</button>
+        <button class="btn solid" type="button" id="weiter2">Weiter</button>
+      </div>
+    </section>
+
+    <section class="stufe" id="s3" hidden>
+      <h2>Wer fragt an?</h2>
+      <p class="hilfe">Firmenname und Anschrift müssen zum Impressum passen. Weicht es ab, fragen wir nach statt zu raten.</p>
+      <div class="feld"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name"></div>
+      <div class="zwei">
+        <div class="feld"><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email"></div>
+        <div class="feld"><label for="f-betrieb">Firma</label><input id="f-betrieb" name="betrieb" autocomplete="organization"></div>
+      </div>
+      <div class="feld"><label for="f-ust">USt-IdNr. <span style="text-transform:none;letter-spacing:0;color:var(--dim)">· optional</span></label><input id="f-ust" name="ust" placeholder="IT01234567890" spellcheck="false"></div>
+      <div class="feld">
+        <label for="f-plan">Was soll es sein</label>
+        <select id="f-plan" name="plan">
+          <option value="schnelltest" selected>Kostenloser Schnelltest</option>
+          <option value="stufe1">Stufe 1 · Blick-Check · 60–80 €</option>
+          <option value="stufe2">Stufe 2 · Checkout-Check · 480–640 €</option>
+          <option value="stufe3">Stufe 3 · Daten-Check · 1.200–1.600 €</option>
+          <option value="gespraech">Erst ein Gespräch</option>
+        </select>
+        <p class="hilfe" style="margin-top:8px">Preise sind Spannen mit Stundendeckel, der genaue Betrag steht vorher im Angebot. Gezahlt wird nach dem Bericht, nicht vorab. Finden wir in Stufe 1 nichts, kostet Stufe 1 nichts.</p>
+      </div>
+      <div class="feld">
+        <label for="f-nachricht">Nachricht <span style="text-transform:none;letter-spacing:0;color:var(--dim)">· optional</span></label>
+        <textarea id="f-nachricht" name="nachricht" rows="4" maxlength="1500" placeholder="Was liegt an? Shop-System, letzter Vorfall, Terminwunsch, Erreichbarkeit." aria-describedby="h-nachricht"></textarea>
+        <p class="hilfe" id="h-nachricht"><span id="f-zaehler">0</span>/1500 Zeichen</p>
+      </div>
+      <p class="status" id="st3" role="status"></p>
+      <div class="knoepfe"><button class="btn zurueckbtn" type="button" id="zurueck3">Zurück</button><button class="btn solid" type="button" id="weiter3">Weiter</button></div>
+    </section>
+
+    <section class="stufe" id="s4" hidden>
+      <h2>Was wir dürfen — und was nicht.</h2>
+      <p class="hilfe">Ohne diese Freigabe gibt es kein Urteil. Ein Hosting-Anbieter kann fremde DNS-Einträge setzen, ein Agenturmitarbeiter kommt an den Webspace.</p>
+      <div class="kasten">
+        <label class="check"><input type="checkbox" id="c-erlaubt" name="erlaubt_lesen" value="ja"><span><b>Lesen erlaubt.</b> Seiten abrufen, Header und DNS ansehen, öffentlich sichtbare Dateien.</span></label>
+        <label class="check"><input type="checkbox" id="c-last" name="erlaubt_last" value="ja"><span><b>Auch Last erlaubt</b> — begrenzt, außerhalb der Stoßzeit, jederzeit abbrechbar.</span></label>
+        <label class="check"><input type="checkbox" id="c-aktiv" name="erlaubt_ausnutzen" value="ja"><span><b>Auch ausnutzen erlaubt</b> — auf Testkonten, nie auf echten Bestellungen.</span></label>
+        <label class="check"><input type="checkbox" id="c-inhaber" name="inhaber" value="ja"><span>Ich bin <b>Inhaber</b> der Domain. Ist die Seite gemietet, zeichnet der Inhaber zusätzlich.</span></label>
+      </div>
+      <div class="kasten" style="margin-top:12px">
+        <label class="check"><input type="checkbox" id="c-ok" name="freigabe_akzeptiert" value="ja"><span><b>Freigabe angenommen.</b> Umfang wie angekreuzt, Rückruf zur Bestätigung vorbehalten.</span></label>
+        <label class="check"><input type="checkbox" id="c-ds" name="datenschutz_gelesen" value="ja"><span>Ich habe den <a href="datenschutz.html">Datenschutz</a> gelesen. Rechnung kommt mit dem Bericht, zahlbar in 14 Tagen.</span></label>
+        <label class="check"><input type="checkbox" id="c-brief" name="lagbrief" value="ja" checked><span>Lage-Brief, vier Sätze im Monat, jederzeit kündbar.</span></label>
+      </div>
+      <p class="status" id="st4" role="status"></p>
+      <div class="feld">
+        <label for="f-termin">Wann soll es laufen?</label>
+        <select id="f-termin" name="termin">
+          <option value="">Bitte wählen</option>
+          <option value="sofort">So schnell wie möglich</option>
+          <option value="woche">Diese Woche</option>
+          <option value="naechste">Nächste Woche</option>
+          <option value="spaeter">In ein paar Wochen</option>
+        </select>
+        <p class="feldmini">Nur eine Vorliebe, kein Termin. Wir melden uns mit zwei Vorschlägen.</p>
+      </div>
+
+      <div class="knoepfe" style="margin-top:16px">
+        <button class="btn zurueckbtn" type="button" id="zurueck4">Zurück</button>
+        <button class="btn solid" type="submit" id="absenden">Absenden</button>
+      </div>
+      <p class="fussnote">Nach dem Absenden prüfen wir den Nachweis von Hand und melden das Ergebnis. Fehlt der Eintrag noch, schreiben wir es dazu — abgelehnt ist damit nichts. Die Vorlage der Erklärung liegt als <a href="freigabe-vorlage.txt" download>Textdatei</a> bereit.</p>
+    </section>
+  </form>
+
+  <p class="fussnote">Kein Eintrag möglich? Dann schreiben Sie uns trotzdem — Sie bekommen ein Gespräch, aber kein Urteil, bevor der Nachweis da ist. <a href="/#kontakt">Schnelltest ohne Nachweis anfragen</a>.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><span>stofner.ai · Südtirol</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const stufen = [ $("s1"), $("s2"), $("s3"), $("s4") ];
+const balken = [...document.querySelectorAll(".balken span")];
+const namen = ["Ihre Seite", "Nachweis", "Ihre Angaben", "Freigabe"];
+let nr = 1, token = "";
+
+function zeige(n){
+  nr = n;
+  stufen.forEach((s, i) => s.hidden = i !== n - 1);
+  balken.forEach((b, i) => b.classList.toggle("an", i < n));
+  $("schrittNr").textContent = "Schritt " + n + " von 4 · " + namen[n - 1];
+  const ziel = stufen[n - 1].querySelector("input, select, button");
+  if (ziel) ziel.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function neueKennung(){
+  const b = new Uint8Array(8); crypto.getRandomValues(b);
+  return "eigentum-" + [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+
+function saeubern(w){
+  return w.trim().toLowerCase()
+    .replace(/^[a-z]+:\/\//, "").replace(/^www\./, "")
+    .split("/")[0].split("?")[0].trim();
+}
+
+function gueltig(d){ return /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(d); }
+
+function setzeToken(){
+  token = neueKennung();
+  const d = $("f-domain").value;
+  $("f-tokenanzeige").textContent = token;
+  $("f-token").value = token;
+  $("f-betreff").value = "Nachweis + Freigabe: " + d;
+  $("code-a").textContent = "_eigentum." + d + "   TXT   \"eigentum=" + token + "\"";
+  $("code-b").textContent = "eigentum=" + token;
+  $("code-c").textContent = "eigentum=" + token;
+  $("maildom").textContent = d;
+  const betreff = "eigentum=" + token;
+  const text = "Token: " + token + "\nDomain: " + d + "\n\nGesendet ueber das Nachweis-Formular.";
+  $("mailknopf").href = "mailto:stofnerai@gmail.com?subject=" + encodeURIComponent(betreff) + "&body=" + encodeURIComponent(text);
+}
+
+async function kopiere(text, knopf){
+  const alt = knopf.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    knopf.textContent = "kopiert";
+  } catch (e) {
+    const t = document.createElement("textarea");
+    t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); knopf.textContent = "kopiert"; }
+    catch (x) { knopf.textContent = "bitte markieren"; }
+    t.remove();
+  }
+  setTimeout(() => { knopf.textContent = alt; }, 1800);
+}
+
+$("kopieren").addEventListener("click", e => kopiere(token, e.currentTarget));
+document.querySelectorAll("[data-kopier]").forEach(b => {
+  b.addEventListener("click", () => kopiere($(b.dataset.kopier).textContent.split("   ")[0], b));
+});
+
+$("weiter1").addEventListener("click", () => {
+  const d = saeubern($("f-domain").value);
+  $("f-domain").value = d;
+  if (!gueltig(d)) {
+    $("st1").className = "status schlecht";
+    $("st1").textContent = "Bitte die Domain ohne https und ohne Pfad, zum Beispiel ihr-shop.it";
+    return;
+  }
+  $("st1").textContent = "";
+  setzeToken();
+  zeige(2);
+});
+
+function merkePruefung(text){ $("f-pruefung").value = text; }
+
+$("pruefen").addEventListener("click", async () => {
+  const d = $("f-domain").value;
+  const feld = $("pruef");
+  feld.className = "pruef";
+  feld.textContent = "Frage DNS ab …";
+  try {
+    const r = await fetch("https://dns.google/resolve?name=_eigentum." + encodeURIComponent(d) + "&type=TXT", { headers: { accept: "application/dns-json" } });
+    const j = await r.json();
+    const werte = (j.Answer || []).map(a => (a.data || "").toLowerCase());
+    if (werte.some(w => w.includes(token.toLowerCase()))) {
+      feld.className = "pruef gut";
+      feld.textContent = "Gefunden. Der Eintrag ist live und passt zu Ihrem Token.";
+      merkePruefung("DNS live gefunden, Token passt");
+    } else if (werte.length) {
+      feld.className = "pruef schlecht";
+      feld.textContent = "Ein Eintrag ist da, aber mit anderem Wert. Meist ein Tippfehler im Token — oder noch der alte Eintrag.";
+      merkePruefung("Eintrag vorhanden, Token passt nicht");
+    } else {
+      feld.className = "pruef schlecht";
+      feld.textContent = "Noch nichts sichtbar. DNS braucht oft ein paar Minuten. Prüfen wir später erneut, ist nicht schlimm.";
+      merkePruefung("nichts sichtbar");
+    }
+  } catch (e) {
+    feld.className = "pruef schlecht";
+    feld.textContent = "Direktabfrage blockiert. Wir prüfen nach dem Absenden.";
+  }
+});
+
+$("weiter2").addEventListener("click", () => zeige(3));
+$("zurueck2a").addEventListener("click", () => zeige(1));
+$("f-nachricht").addEventListener("input", e => {
+  $("f-zaehler").textContent = String(e.target.value.length);
+});
+$("zurueck3").addEventListener("click", () => zeige(2));
+$("zurueck4").addEventListener("click", () => zeige(3));
+
+function fertig(){
+  const d = $("f-domain").value;
+  const kasten = document.createElement("div");
+  kasten.className = "danke";
+  kasten.setAttribute("role", "status");
+  kasten.innerHTML =
+    '<p class="d-titel">Angekommen. Das passiert jetzt:</p>' +
+    '<ol class="d-liste">' +
+    '<li><b>Heute:</b> wir prüfen den Nachweis von Hand — ' + d.replace(/[^a-z0-9.\-]/gi, '') + ' und der Token.</li>' +
+    '<li><b>Innerhalb 24 Stunden:</b> Antwort mit Ergebnis und, wenn alles sitzt, zwei Terminvorschlägen – und dem Festpreis innerhalb des Deckels.</li>' +
+    '<li><b>Vor dem Start:</b> Freigabeerklärung unterschrieben zurück, dann erst läuft der Scan.</li>' +
+    '</ol>' +
+    '<p class="d-fuss">Bis dahin: nichts tun. Sie können den Eintrag stehen lassen, er schadet nicht. ' +
+    'Fehlt der Nachweis noch, schreiben wir es dazu — abgelehnt ist damit nichts.</p>';
+  const form = $("wizard");
+  form.parentNode.insertBefore(kasten, form.nextSibling);
+  form.querySelectorAll(".stufe").forEach(st => st.hidden = true);
+  form.querySelector(".balken").hidden = true;
+  kasten.scrollIntoView({behavior: "smooth", block: "center"});
+}
+
+$("weiter3").addEventListener("click", () => {
+  const st = $("st3");
+  const name = $("f-name").value.trim();
+  const mail = $("f-mail").value.trim();
+  if (name.length < 2) { st.className = "status schlecht"; st.textContent = "Bitte einen Namen."; $("f-name").focus(); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(mail)) { st.className = "status schlecht"; st.textContent = "Die E-Mail sieht nicht vollständig aus."; $("f-mail").focus(); return; }
+  st.textContent = "";
+  zeige(4);
+});
+
+$("wizard").addEventListener("submit", async e => {
+  e.preventDefault();
+  const st = $("st4");
+  if (!$("c-erlaubt").checked || !$("c-inhaber").checked || !$("c-ok").checked || !$("c-ds").checked) {
+    st.className = "status schlecht";
+    st.textContent = "Es fehlt noch ein Häkchen: Lesen, Inhaberschaft, Freigabe und Datenschutz sind Pflicht.";
+    return;
+  }
+  $("absenden").disabled = true;
+  st.className = "status";
+  st.textContent = "Wird gesendet …";
+  const umfang = ["Lesen"];
+  if ($("c-last").checked) umfang.push("Last");
+  if ($("c-aktiv").checked) umfang.push("Ausnutzen");
+  $("f-umfang").value = umfang.join(", ");
+  $("f-freigabe").value = "Inhaber bestaetigt, Umfang angekreuzt, Datenschutz gelesen";
+  const d = new FormData($("wizard"));
+  try {
+    const r = await fetch(location.pathname, { method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(d) });
+    if (r.ok) {
+      st.className = "status gut";
+      st.textContent = "";
+      fertig();
+      $("absenden").textContent = "Gesendet";
+      stufen.forEach(s => s.hidden = s !== $("s4"));
+    } else {
+      throw new Error("HTTP " + r.status);
+    }
+  } catch (err) {
+    $("absenden").disabled = false;
+    st.className = "status schlecht";
+    st.textContent = "Senden fehlgeschlagen. Bitte noch einmal — oder direkt an die Adresse im Impressum.";
+  }
+});
+</script>
+</body>
+</html>

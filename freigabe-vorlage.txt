@@ -1,0 +1,70 @@
+# Freigabeerklärung Sicherheitsprüfung
+
+Zwischen
+
+**Auftragnehmer:** [Firma ENI, Anschrift, USt-IdNr]
+**Auftraggeber:** [Firma, Anschrift, USt-IdNr]
+
+## 1. Gegenstand
+
+Der Auftraggeber beauftragt die Prüfung von
+
+- Domain: [domain.tld]
+- Umfang: [Startseite / gesamter Shop / Teilbereiche]
+- Ausgeschlossen: [z. B. Zahlungsdienstleister, Kundenkonto, Backend]
+
+## 2. Berechtigung
+
+Der Auftraggeber bestätigt, Inhaber der Domain zu sein oder vom Inhaber
+bevollmächtigt zu sein. Ist er nur Betreiber oder Mieter der Infrastruktur,
+zeichnet der Inhaber zusätzlich.
+
+Inhaber (falls abweichend): [Firma, Unterschrift]
+
+## 3. Art der Prüfung
+
+Angekreuzt ist erlaubt:
+
+- [ ] Passiv: Abruf öffentlicher Seiten, Header, DNS, Zertifikate
+- [ ] Aktiv ohne Last: Crawl, Formulare mit Testdaten, gezielte Einzelabfragen
+- [ ] Last: bis [n] parallele Anfragen
+- [ ] Authentifiziert: Testkonto [Zugangsdaten getrennt]
+- [ ] Ausnutzung: Schwachstellen werden tatsächlich ausgeführt
+
+Nicht erlaubt, solange nicht angekreuzt: Daten ändern, Bestellungen anlegen,
+Mails versenden, Zahlungen auslösen, Konfiguration anpassen.
+
+## 4. Zeitfenster
+
+Beginn [Datum], Ende [Datum]. Außerhalb nur passiv.
+
+## 5. Meldung
+
+Fundstellen mit Schweregrad, Reproduktionsschritten und Behebungshinweis.
+Zugang zur Meldung erhält nur der Auftraggeber. Weitergabe an Dritte nur mit
+dessen Zustimmung.
+
+## 6. Grenzen
+
+Der Auftragnehmer haftet nicht für Ausfälle, die trotz schonender Prüfung durch
+die geprüfte Software entstehen, sowie für Schäden aus bereits vorhandenen
+Schwachstellen Dritter.
+
+## 7. Nachweis der Inhaberschaft
+
+Dem Auftragnehmer liegen vor:
+
+- [ ] DNS-TXT `_eigentum.[domain]` gesetzt am [Datum]
+- [ ] Datei `/.well-known/eigentum.txt` erreichbar am [Datum]
+- [ ] Mail von Adresse am Domainnamen am [Datum]
+- [ ] Rückruf unter [Nummer aus dem Impressum] am [Datum]
+
+## 8. Unterschriften
+
+Ort, Datum: ______________________
+
+Auftraggeber: ______________________
+
+Inhaber (falls abweichend): ______________________
+
+Auftragnehmer: ______________________
